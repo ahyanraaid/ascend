@@ -178,8 +178,17 @@ function addMetric(k,v,set){const r=rec();r.m[k]=set?v:(r.m[k]||0)+v;autoCheck()
 
 function generate(areas){const per=areas.length>3?1:2;const out=[];areas.forEach(a=>POOL.filter(p=>p.a===a).slice(0,per).forEach(p=>out.push({id:p.b,a:p.a,xp:p.xp,t:p.t,g:p.g,m:p.m})));return out}
 
-function parseHealth(txt){const o={};const re=/(steps|sleep|exercise|energy)\s*[=:]\s*([\d.,]+)/gi;let m;
- while((m=re.exec(txt))){let s=m[2];s=/^\d{1,3}([.,]\d{3})+$/.test(s)?s.replace(/[.,]/g,''):s.replace(',','.');const v=parseFloat(s);if(!isNaN(v))o[m[1].toLowerCase()]=v}return o}
+function toNum(k,s){s=s.replace(/[.,:]+$/,'');
+ if(k==='sleep'&&/^\d+:\d{2}/.test(s)){const p=s.split(':').map(Number);return p[0]+(p[1]||0)/60+(p[2]||0)/3600}
+ if(k!=='sleep'&&/^\d{1,3}([.,]\d{3})+$/.test(s))s=s.replace(/[.,]/g,'');
+ else if(s.includes(',')&&s.includes('.'))s=s.indexOf(',')<s.indexOf('.')?s.replace(/,/g,''):s.replace(/\./g,'').replace(',','.');
+ else s=s.replace(',','.');
+ let v=parseFloat(s);if(isNaN(v))return null;
+ if(k==='sleep'){if(v>1000)v/=3600;else if(v>24)v/=60}
+ return v}
+function parseHealth(txt){const o={};const re=/(steps|sleep|exercise|energy)\s*[=:]\s*([\d.,:]+)/gi;let m;
+ while((m=re.exec(txt))){const k=m[1].toLowerCase(),v=toNum(k,m[2]);if(v!=null)o[k]=v}return o}
+function importHealth(txt){const o=parseHealth(txt||''),ks=Object.keys(o);if(!ks.length)return false;ks.forEach(k=>rec().m[k]=o[k]);const c=autoCheck();save();notify('Health data synced',ks.length+' values imported'+(c?'':' · no new quests cleared'));return true}
 
 /* ---------- views ---------- */
 function vOnboard(){const s=ob.step;
@@ -226,15 +235,17 @@ function vTools(){const r=rec(),w=r.m.water||0,h=r.m;
  return `<h1>TOOLS</h1>
  <section class="win"><div class="wh"><span>HEALTH SYNC</span></div><p class="sub">Run your <b style="color:var(--ink)">Ascend Health</b> Shortcut, then paste here. Step, sleep, workout and calorie quests check themselves.</p>
  <div class="hv">${[['steps','STEPS'],['sleep','SLEEP'],['exercise','EXERCISE'],['energy','ACTIVE KCAL']].map(([k,l])=>`<div><small>${l}</small><b>${h[k]!=null?fv(k,h[k]):'–'}${h[k]!=null&&k==='sleep'?' h':''}</b></div>`).join('')}</div>
- <textarea id="hp" rows="2" placeholder="steps=8421;sleep=7.2;exercise=34;energy=520"></textarea>
- <div class="row" style="margin-top:8px"><button class="btn pri" data-act="health">IMPORT</button><span class="mini" id="hmsg"></span></div>
+ <button class="btn pri full" data-act="hpaste">PASTE FROM SHORTCUT</button><p class="mini" id="hmsg"></p>
+ <details><summary>Paste by hand instead</summary><textarea id="hp" rows="2" placeholder="steps=8421;sleep=7.2;exercise=34;energy=520"></textarea>
+ <button class="btn sm" data-act="health" style="margin-top:8px">IMPORT</button></details>
  <details><summary>Set up the Apple Health Shortcut (one time)</summary><ol>
  <li>Open <b>Shortcuts</b> → <b>+</b> → name it <b>Ascend Health</b>.</li>
- <li>Add <b>Find Health Samples</b>: type <b>Steps</b>, start date <b>is today</b>. Add <b>Calculate Statistics</b> → <b>Sum</b>, then <b>Round Number</b>. Repeat for <b>Exercise Minutes</b> and <b>Active Energy</b>.</li>
- <li>Add <b>Find Health Samples</b>: type <b>Sleep Analysis</b>, value <b>is not In Bed</b>, start date <b>in the last 1 day</b>. Get <b>Duration</b> of the samples, <b>Calculate Statistics → Sum</b>, then <b>Calculate</b> ÷ 3600 to get hours.</li>
- <li>Add <b>Text</b>: <code>steps=[Steps];sleep=[Hours];exercise=[Exercise];energy=[Energy]</code>, inserting each result as a variable.</li>
- <li>Add <b>Copy to Clipboard</b>, then <b>Open URLs</b> with this app's link.</li>
- <li>Allow Health access on the first run. Optional: Automation → <b>Time of Day</b> (for example 21:00) to remind you every evening.</li></ol></details></section>
+ <li><b>Find Health Samples</b> → Type <b>Steps</b>, Start Date <b>is today</b>. Then <b>Calculate Statistics</b> → <b>Sum</b>. Rename it <b>Steps</b>.</li>
+ <li>Same again for <b>Active Energy</b> and <b>Exercise Minutes</b> (may be called Exercise Time).</li>
+ <li><b>Find Health Samples</b> → Type <b>Sleep Analysis</b>, Value <b>is Asleep</b>, Start Date <b>is in the last 1 days</b>. Then <b>Get Details of Health Sample</b> → <b>Duration</b>, then <b>Calculate Statistics</b> → <b>Sum</b>. The app converts it to hours.</li>
+ <li><b>Text</b>: <code>steps=Steps;sleep=Sleep;exercise=Exercise;energy=Energy</code> with each word swapped for its blue variable.</li>
+ <li><b>Copy to Clipboard</b>, then <b>Show Notification</b> "Open Ascend and tap Paste".</li>
+ <li>Run it once and allow Health access. Then open Ascend → Tools → <b>Paste from Shortcut</b>.</li></ol></details></section>
  <section class="win"><div class="wh"><span>FOCUS TIMER</span><em>${h.focus||0} today</em></div><p class="sub" style="text-align:center">${T.mode==='focus'?'25-minute focus block':'5-minute break'}</p>
  <div class="timer" id="tt">${fmt(T.left)}</div><div class="row" style="justify-content:center"><button class="btn pri" data-act="tgo">${T.run?'PAUSE':'START'}</button><button class="btn" data-act="treset">RESET</button></div></section>
  <section class="win"><div class="wh"><span>BREATHING</span><em>${h.breath||0} min today</em></div><div class="orb" id="orb"><b id="ob">${B.run?'':'READY'}</b></div>
@@ -271,7 +282,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
  else if(act==='card'){S.cards.push(+d.i);save();notify('Card collected',CARDS[+d.i][0])}
  else if(act==='ack'){S.alert=null;save()}
  else if(act==='close'){modal('');return}
- else if(act==='health'){const o=parseHealth($('#hp').value);const ks=Object.keys(o);if(!ks.length){$('#hmsg').textContent='No values found. Paste the text your Shortcut copied.';return}ks.forEach(k=>rec().m[k]=o[k]);const c=autoCheck();save();notify('Health data synced',ks.length+' values imported'+(c?'':' · no new quests cleared'))}
+ else if(act==='health'){if(!importHealth($('#hp').value)){$('#hmsg').textContent='No values found. Paste the text your Shortcut copied.';return}}
+ else if(act==='hpaste'){const rd=navigator.clipboard&&navigator.clipboard.readText;(rd?navigator.clipboard.readText():Promise.reject()).then(t=>{if(importHealth(t))render();else $('#hmsg').textContent='Clipboard has no Health data. Run the Shortcut first.'},()=>{$('#hmsg').textContent='Paste was blocked. Long-press the box below, tap Paste, then Import.'});return}
  else if(act==='tgo'){if(T.run){T.run=false}else{T.end=Date.now()+T.left*1000;T.run=true}}
  else if(act==='treset'){T.run=false;T.mode='focus';T.left=1500}
  else if(act==='bgo'){B.run=true;B.start=Date.now();B.mins=+d.m}
@@ -297,7 +309,9 @@ setInterval(()=>{
  if(S.start&&S.last&&S.last<today()){rollover();render()}
 },250);
 
-rollover();render();
+rollover();
+if(S.start&&/(steps|sleep|exercise|energy)=/i.test(location.search)){const q=decodeURIComponent(location.search);history.replaceState(null,'',location.pathname);setTimeout(()=>importHealth(q)&&render(),300)}
+render();
 
 }
 </script></body></html>
