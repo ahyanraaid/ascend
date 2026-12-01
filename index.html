@@ -4,6 +4,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#04060c">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Ascend System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -83,8 +87,8 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--line);font-weight:600
 code{font-size:13px;background:rgba(47,200,255,.1);padding:1px 4px;border-radius:2px;overflow-wrap:anywhere}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:rgba(4,8,16,.92);border-top:1px solid rgba(47,200,255,.35);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(10px);z-index:5}
 .tabs[hidden]{display:none}
-.tabs div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:480px}
-.tab{all:unset;text-align:center;padding:12px 0 10px;cursor:pointer;font:700 14px Rajdhani,sans-serif;letter-spacing:.14em;color:var(--mute)}
+.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:480px}
+.tab{all:unset;text-align:center;padding:12px 0 10px;cursor:pointer;font:700 12px Rajdhani,sans-serif;letter-spacing:.08em;color:var(--mute)}
 .tab svg{display:block;margin:0 auto 2px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}.tab.on{color:var(--line);text-shadow:0 0 10px var(--line)}
 #notes{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:20;display:grid;gap:8px;pointer-events:none}
 .note{background:rgba(6,18,36,.96);box-shadow:var(--glow);padding:12px 14px;border-radius:3px;animation:nin .45s cubic-bezier(.16,1,.3,1)}
@@ -96,12 +100,34 @@ code{font-size:13px;background:rgba(47,200,255,.1);padding:1px 4px;border-radius
 .alert{box-shadow:0 0 0 1px var(--red),0 0 22px rgba(255,61,94,.35)}.alert .wh{color:var(--red);text-shadow:0 0 10px rgba(255,61,94,.6)}
 .sync{font:600 12px Rajdhani,sans-serif;letter-spacing:.14em;color:var(--mute);text-align:right}.sync.on{color:var(--ok)}
 .mini{font-size:13px;color:var(--mute)}
+.body .b{fill:rgba(47,200,255,.08);stroke:rgba(47,200,255,.3);stroke-width:1}
+.body .m{fill:rgba(47,200,255,.13);stroke:rgba(47,200,255,.4);stroke-width:1}
+.body .m.on{fill:var(--line);stroke:#c9f3ff;filter:drop-shadow(0 0 4px rgba(47,200,255,.9))}
+.body text{fill:var(--mute);font:600 9px Rajdhani,sans-serif;letter-spacing:.15em;text-anchor:middle}
+.bodywrap{max-width:300px;margin:0 auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.tags span{font:600 13px Rajdhani,sans-serif;letter-spacing:.1em;padding:3px 8px;border:1px solid rgba(47,200,255,.5);border-radius:2px;color:var(--line)}
+.ex{padding:12px}.exh{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center}
+.demo{background:rgba(47,200,255,.06);border:1px solid rgba(47,200,255,.25);border-radius:3px;aspect-ratio:1}
+.fig2{display:block}.fig2 line{stroke:var(--line);stroke-width:4.5;stroke-linecap:round}.fig2 line.bk{opacity:.4}
+.fig2 .hd{fill:#04121f;stroke:var(--line);stroke-width:3.5}.fig2 .dbl{fill:var(--gold);filter:drop-shadow(0 0 3px rgba(255,207,90,.8))}
+.fig2 line.eq{stroke:var(--mute);stroke-width:3;opacity:.55}.fig2 line.gnd{stroke:rgba(47,200,255,.25);stroke-width:1.5}.fig2 line.cb{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:3 3}
+.exn{font:700 18px/1.15 Rajdhani,sans-serif;letter-spacing:.04em;display:block;margin-bottom:2px}
+.set{all:unset;box-sizing:border-box;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 15px Rajdhani,sans-serif;cursor:pointer;color:var(--ink)}
+.set.on{background:var(--ok);border-color:var(--ok);color:#04121f;box-shadow:0 0 12px var(--ok)}.set:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.nowbox{text-align:center;padding:12px;border-radius:3px;margin-bottom:12px}.nowbox b{display:block;font:700 26px/1.1 Rajdhani,sans-serif;letter-spacing:.06em}.nowbox span{font-size:14px;color:var(--mute)}
+.nowbox.ok{background:rgba(77,255,181,.08);box-shadow:0 0 0 1px var(--ok)}.nowbox.ok b{color:var(--ok)}.nowbox.no{background:rgba(255,61,94,.08);box-shadow:0 0 0 1px var(--red)}.nowbox.no b{color:var(--red)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:10px}.day{text-align:center;padding:6px 0;border:1px solid;border-radius:3px;font-family:Rajdhani,sans-serif}
+.day small{display:block;font-size:11px;letter-spacing:.06em;color:var(--mute)}.day b{font-size:15px}.day.ok{border-color:rgba(77,255,181,.6);color:var(--ok)}.day.no{border-color:rgba(255,61,94,.5);color:var(--red)}.day.now{box-shadow:0 0 0 2px var(--gold)}
+.lb{width:100%;border-collapse:collapse;font-size:15px}.lb td{padding:8px 4px;border-bottom:1px solid rgba(47,200,255,.15)}.lb td.r{text-align:right;white-space:nowrap;font-family:Rajdhani,sans-serif;font-weight:700}.lb tr.me td{color:var(--gold)}
+.kg{margin:0 0 0 auto;width:84px}.kg input{padding:8px 10px;text-align:right}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app"><p class="hud" style="color:#86a9bd">[ SYSTEM ] Loading…</p></div>
 <nav class="tabs" id="tabs" hidden><div>
 <button class="tab" data-act="tab" data-v="today"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>QUESTS</button>
-<button class="tab" data-act="tab" data-v="program"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>PROGRAM</button>
+<button class="tab" data-act="tab" data-v="gym"><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>GYM</button>
+<button class="tab" data-act="tab" data-v="quit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>QUIT</button>
 <button class="tab" data-act="tab" data-v="tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>TOOLS</button>
 <button class="tab" data-act="tab" data-v="you"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.4-7 8-7s7 2.5 8 7"/></svg>STATUS</button>
 </div></nav>
@@ -118,26 +144,81 @@ const num=n=>Math.round(n).toLocaleString('en-US');
 const fv=(k,v)=>k==='sleep'?(Math.round(v*10)/10).toString():num(v);
 
 const AREAS={str:['Strength','STR','Push-ups, squats, workouts'],end:['Endurance','END','Steps and active calories'],int:['Intellect','INT','Reading and learning'],foc:['Focus','FOC','Deep work, less phone'],vit:['Recovery','VIT','Sleep, water, breathing'],dis:['Discipline','DIS','Cold showers, routines']};
+/* r = [day-1 target, day-66 target, rounding step]; targets rise a little every day */
+const secs=v=>v<60?v+' s':Math.floor(v/60)+' min'+(v%60?' '+v%60+' s':'');
 const POOL=[
-{b:'workout',a:'str',xp:40,t:['15 min workout','25 min workout','40 min workout'],m:'exercise',g:[15,25,40]},
-{b:'pushups',a:'str',xp:30,t:['20 push-ups','40 push-ups','60 push-ups']},
-{b:'steps',a:'end',xp:30,t:['Walk 5,000 steps','Walk 8,000 steps','Walk 10,000 steps'],m:'steps',g:[5000,8000,10000]},
-{b:'energy',a:'end',xp:30,t:['Burn 300 active kcal','Burn 450 active kcal','Burn 600 active kcal'],m:'energy',g:[300,450,600]},
-{b:'read',a:'int',xp:25,t:['Read 10 pages','Read 20 pages','Read 30 pages']},
-{b:'learn',a:'int',xp:25,t:['Learn a skill for 10 min','Learn a skill for 20 min','Learn a skill for 30 min']},
-{b:'deep',a:'foc',xp:35,t:['One 25-min focus block','Two focus blocks','Three focus blocks'],m:'focus',g:[1,2,3]},
-{b:'nophone',a:'foc',xp:20,t:['No phone for the first 15 min awake','No phone for the first 30 min','No phone for the first hour']},
-{b:'sleep',a:'vit',xp:30,t:['Sleep 7 hours','Sleep 7.5 hours','Sleep 8 hours'],m:'sleep',g:[7,7.5,8]},
-{b:'water',a:'vit',xp:20,t:['Drink 6 glasses of water','Drink 8 glasses of water','Drink 10 glasses of water'],m:'water',g:[6,8,10]},
-{b:'breathe',a:'vit',xp:20,t:['3 min breathing','5 min breathing','10 min breathing'],m:'breath',g:[3,5,10]},
-{b:'cold',a:'dis',xp:25,t:['30 s cold shower','1 min cold shower','2 min cold shower']},
-{b:'journal',a:'dis',xp:20,t:['Write 3 lines in a journal','Journal for 5 min','Journal for 10 min']}];
+{b:'pushups',a:'str',xp:30,r:[5,60,5],f:v=>v+' push-ups'},
+{b:'workout',a:'str',xp:40,m:'exercise',r:[5,40,5],f:v=>v+' min workout'},
+{b:'steps',a:'end',xp:30,m:'steps',r:[2000,10000,500],f:v=>'Walk '+num(v)+' steps'},
+{b:'energy',a:'end',xp:30,m:'energy',r:[150,600,25],f:v=>'Burn '+v+' active kcal'},
+{b:'read',a:'int',xp:25,r:[2,30,1],f:v=>'Read '+v+' pages'},
+{b:'learn',a:'int',xp:25,r:[5,30,5],f:v=>'Learn a skill for '+v+' min'},
+{b:'nophone',a:'foc',xp:20,r:[5,60,5],f:v=>'No phone for the first '+v+' min awake'},
+{b:'deep',a:'foc',xp:35,m:'focus',r:[1,3,1],f:v=>v===1?'One 25-min focus block':v+' focus blocks of 25 min'},
+{b:'water',a:'vit',xp:20,m:'water',r:[4,10,1],f:v=>'Drink '+v+' glasses of water'},
+{b:'sleep',a:'vit',xp:30,m:'sleep',r:[6.5,8,.5],f:v=>'Sleep '+v+' hours'},
+{b:'breathe',a:'vit',xp:20,m:'breath',r:[1,10,1],f:v=>v+' min breathing'},
+{b:'journal',a:'dis',xp:20,r:[1,10,1],f:v=>v===1?'Write 1 line in a journal':'Journal for '+v+' min'},
+{b:'cold',a:'dis',xp:25,r:[10,120,10],f:v=>secs(v)+' cold shower'}];
 const MU={steps:'steps',energy:'kcal',exercise:'min',sleep:'h',water:'glasses',focus:'blocks',breath:'min'};
 const CARDS=[['Discipline','Do it tired. Do it bored. Do it anyway.'],['Discipline','Motivation starts the run. Discipline finishes it.'],['Discipline','The plan only works on the days you work the plan.'],['Discipline','Small and daily beats big and someday.'],
 ['Focus','One task. Full attention. Then the next.'],['Focus','Your phone can wait. Your goals can not.'],['Focus','Depth is rare. That is why it pays.'],['Focus','Guard the first hour like it is gold.'],
 ['Confidence','You are allowed to be a beginner.'],['Confidence','Proof beats pep talks. Collect proof today.'],['Confidence','The stronger you is built, not born.'],['Confidence','Act first. Confidence catches up.'],
 ['Strength','Heavy days make light days feel easy.'],['Strength','Your body keeps every promise you make it.'],['Strength','Rest is part of the training.'],['Strength','Every rep is a vote for who you are becoming.'],
 ['Wisdom','Track it and it will improve.'],['Wisdom','Missing once is an accident. Twice is a pattern.'],['Wisdom','Make the right thing the easy thing.'],['Wisdom','Boring routines build exciting lives.']];
+/* gym: [name, muscles, sets (intermediate), reps, rest] */
+const MUSC={chest:'Chest',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',abs:'Abs',back:'Back',traps:'Traps',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves'};
+const EX={bench:['Dumbbell bench press',['chest','triceps','shoulders'],4,'8–10','2 min'],ohp:['Seated dumbbell shoulder press',['shoulders','triceps'],3,'10','2 min'],incdb:['Incline dumbbell press',['chest','shoulders'],3,'10','90 s'],
+lat:['Lateral raises',['shoulders'],3,'15','60 s'],push:['Triceps pushdown',['triceps'],3,'12','60 s'],ohext:['Overhead triceps extension',['triceps'],2,'12','60 s'],dips:['Dips',['chest','triceps'],3,'8–10','90 s'],
+fly:['Dumbbell fly',['chest'],3,'12','60 s'],row:['One-arm dumbbell row',['back','biceps'],4,'10 per arm','90 s'],pull:['Pull-ups or lat pulldown',['back','biceps'],3,'8–10','2 min'],crow:['Seated cable row',['back','traps'],3,'10','90 s'],
+face:['Cable face pulls',['shoulders','traps'],3,'15','60 s'],curl:['Dumbbell curl',['biceps','forearms'],3,'10','60 s'],hammer:['Hammer curl',['biceps','forearms'],2,'12','60 s'],shrug:['Dumbbell shrugs',['traps'],3,'12','60 s'],
+dl:['Back extension',['back','glutes','hamstrings'],3,'12','90 s'],squat:['Goblet squat',['quads','glutes'],4,'10','2 min'],rdl:['Dumbbell Romanian deadlift',['hamstrings','glutes'],3,'10','2 min'],lp:['Leg press',['quads','glutes'],3,'10','2 min'],
+lcurl:['Leg curl',['hamstrings'],3,'12','60 s'],lext:['Leg extension',['quads'],3,'12','60 s'],lunge:['Walking lunges',['quads','glutes'],3,'10 per leg','90 s'],calf:['Standing calf raises',['calves'],4,'15','60 s'],
+hlr:['Hanging leg raises',['abs'],3,'12','60 s'],plank:['Plank',['abs'],3,'45 s','45 s'],hip:['Dumbbell hip thrust',['glutes','hamstrings'],3,'12','90 s'],arnold:['Dumbbell Arnold press',['shoulders'],3,'10','90 s'],rdelt:['Dumbbell rear delt fly',['shoulders'],3,'15','60 s']};
+/* animated demos: side-view stick figure, two key poses (A → B → A) per movement pattern */
+const BASE={h:[50,14],n:[50,24],p:[50,52],e:[50,38],w:[50,52],k:[51,72],f:[50,92]};
+const LIE={h:[18,58],n:[28,62],p:[56,64],k:[72,58],f:[80,86],k2:[70,58],f2:[78,86],e:[30,50],w:[30,38]},BENT={h:[78,40],n:[68,44],p:[40,50],k:[44,70],f:[42,92],k2:[40,70],f2:[36,92],e:[68,58],w:[68,72]},HANG={h:[50,24],n:[50,32],e:[50,20],w:[50,8],p:[50,58],k:[51,76],f:[50,92],k2:[49,76],f2:[47,91]};
+const PAT={press:[LIE,{e:[22,66],w:[30,54]},'db bench'],incline:[{h:[28,40],n:[34,48],p:[54,70],k:[70,66],f:[76,90],k2:[68,66],f2:[74,90],e:[44,34],w:[46,22]},{e:[32,48],w:[42,40]},'db incline'],fly:[LIE,{e:[22,58],w:[16,50]},'db bench'],
+ dips:[{h:[50,22],n:[50,32],p:[50,58],e:[44,46],w:[40,58],k:[54,74],f:[46,86],k2:[52,74],f2:[44,86]},{h:[50,34],n:[50,44],p:[50,70],e:[34,46],k:[54,84],f:[44,94],k2:[52,84],f2:[42,94]},'dip'],
+ ohp:[{e:[58,32],w:[56,22]},{e:[54,16],w:[52,5]},'db'],lateral:[{e:[51,38],w:[51,52]},{e:[62,28],w:[74,28]},'db'],row:[BENT,{e:[56,44],w:[62,58]},'db'],rdelt:[BENT,{e:[62,40],w:[52,36]},'db'],
+ pull:[HANG,{h:[50,12],n:[50,20],e:[62,22],p:[50,46],k:[51,64],f:[50,80],k2:[49,64],f2:[47,79]},'bar'],hlr:[HANG,{k:[66,58],f:[84,52],k2:[65,60],f2:[83,54]},'bar'],
+ crow:[{h:[42,40],n:[42,50],p:[40,80],e:[58,56],w:[74,60],k:[60,70],f:[80,82],k2:[58,70],f2:[78,82],c:[98,62]},{h:[38,40],n:[39,50],e:[28,60],w:[48,62]},'cable'],
+ face:[{e:[64,28],w:[78,24],c:[98,22]},{e:[60,20],w:[58,13]},'cable'],curl:[{e:[52,38],w:[52,54]},{w:[60,26]},'db'],pushdown:[{e:[54,38],w:[66,36],c:[66,2]},{w:[58,56]},'cable'],
+ ohext:[{e:[52,12],w:[42,22]},{w:[54,3]},'db'],shrug:[{w:[50,56],e:[50,40]},{n:[50,20],h:[50,11],e:[50,36],w:[50,52]},'db'],
+ squat:[{e:[58,32],w:[54,26]},{h:[58,38],n:[54,46],p:[38,66],e:[62,52],w:[58,46],k:[60,70],k2:[58,70]},'db'],hinge:[{w:[51,54]},{h:[74,40],n:[66,42],p:[42,54],e:[66,54],w:[64,68],k:[48,72],k2:[46,72]},'db'],
+ backext:[{h:[70,86],n:[64,78],p:[48,58],k:[32,60],f:[16,62],k2:[32,62],f2:[16,64],e:[66,74],w:[62,70]},{h:[80,50],n:[70,52],e:[72,58],w:[68,56]},'pad'],
+ legpress:[{h:[22,30],n:[28,38],p:[42,62],e:[34,50],w:[42,58],k:[58,44],f:[74,52],k2:[56,44],f2:[72,52]},{k:[66,54],f:[88,56],k2:[64,54],f2:[86,56]},'seat'],
+ lcurl:[{h:[14,60],n:[22,62],p:[54,64],e:[24,72],w:[32,72],k:[74,64],f:[94,64],k2:[74,66],f2:[94,66]},{f:[78,44],f2:[78,46]},'bench'],
+ lext:[{h:[40,26],n:[40,36],p:[42,62],e:[44,50],w:[48,60],k:[62,62],f:[62,86],k2:[60,62],f2:[60,86]},{f:[84,60],f2:[82,60]},'chair'],
+ lunge:[{},{h:[50,26],n:[50,36],p:[50,62],e:[50,50],w:[50,64],k:[66,74],f:[68,92],k2:[40,82],f2:[30,92]},'db'],calf:[{},{h:[50,9],n:[50,19],p:[50,47],e:[50,33],w:[50,47],k:[51,67],f:[51,88],k2:[48,67],f2:[48,88]},'db'],
+ hip:[{h:[14,58],n:[24,60],p:[46,74],e:[34,66],w:[44,70],k:[64,64],f:[70,92],k2:[62,64],f2:[68,92]},{p:[46,58],e:[34,60],w:[44,56],k:[64,58],k2:[62,58]},'db hipbench'],
+ plank:[{h:[16,64],n:[24,68],p:[54,72],k:[72,76],f:[90,80],k2:[72,78],f2:[90,82],e:[24,84],w:[34,86]},{p:[54,69],k:[72,75],k2:[72,77]},'']};
+const EXP={bench:'press',incdb:'incline',fly:'fly',dips:'dips',ohp:'ohp',arnold:'ohp',lat:'lateral',push:'pushdown',ohext:'ohext',row:'row',pull:'pull',crow:'crow',face:'face',curl:'curl',hammer:'curl',shrug:'shrug',
+ dl:'backext',squat:'squat',rdl:'hinge',lp:'legpress',lcurl:'lcurl',lext:'lext',lunge:'lunge',calf:'calf',hlr:'hlr',plank:'plank',hip:'hip',rdelt:'rdelt'};
+const SCN={bench:'<line class="eq" x1="12" y1="69" x2="64" y2="69"/><line class="eq" x1="20" y1="69" x2="20" y2="92"/><line class="eq" x1="56" y1="69" x2="56" y2="92"/>',incline:'<line class="eq" x1="28" y1="52" x2="58" y2="76"/><line class="eq" x1="52" y1="72" x2="52" y2="92"/>',
+ bar:'<line class="eq" x1="28" y1="7" x2="72" y2="7"/>',dip:'<line class="eq" x1="28" y1="60" x2="58" y2="60"/><line class="eq" x1="30" y1="60" x2="30" y2="92"/>',pad:'<line class="eq" x1="40" y1="62" x2="54" y2="60"/><line class="eq" x1="46" y1="61" x2="46" y2="92"/>',
+ seat:'<line class="eq" x1="18" y1="28" x2="40" y2="68"/><line class="eq" x1="40" y1="68" x2="40" y2="92"/>',chair:'<line class="eq" x1="36" y1="34" x2="38" y2="66"/><line class="eq" x1="38" y1="66" x2="62" y2="66"/><line class="eq" x1="50" y1="66" x2="50" y2="92"/>',hipbench:'<line class="eq" x1="8" y1="64" x2="26" y2="64"/><line class="eq" x1="16" y1="64" x2="16" y2="92"/>'};
+function exAnim(k,w){const pt=PAT[EXP[k]];if(!pt)return'';const tags=pt[2].split(' ');
+ const mk=o=>{const P=Object.assign({},BASE,o);if(!('k2'in o))P.k2=[P.k[0]-3,P.k[1]];if(!('f2'in o))P.f2=[P.f[0]-3,P.f[1]];return P};
+ const A=mk(pt[0]),B=mk(Object.assign({},pt[0],pt[1]));
+ const an=(at,a,b)=>a===b?'':`<animate attributeName="${at}" values="${a};${b};${a}" dur="2.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>`;
+ const L=(a,b,c)=>`<line class="${c||''}" x1="${A[a][0]}" y1="${A[a][1]}" x2="${A[b][0]}" y2="${A[b][1]}">${an('x1',A[a][0],B[a][0])}${an('y1',A[a][1],B[a][1])}${an('x2',A[b][0],B[b][0])}${an('y2',A[b][1],B[b][1])}</line>`;
+ const C=(j,r,c)=>`<circle class="${c}" cx="${A[j][0]}" cy="${A[j][1]}" r="${r}">${an('cx',A[j][0],B[j][0])}${an('cy',A[j][1],B[j][1])}</circle>`;
+ const scene=tags.map(t=>SCN[t]||'').join('');
+ return `<svg class="fig2" viewBox="0 0 100 100" width="${w}" role="img" aria-label="Animated demo of ${esc(EX[k][0])}"><line class="gnd" x1="4" y1="94" x2="96" y2="94"/>${scene}
+ ${A.c?`<line class="cb" x1="${A.c[0]}" y1="${A.c[1]}" x2="${A.w[0]}" y2="${A.w[1]}">${an('x2',A.w[0],B.w[0])}${an('y2',A.w[1],B.w[1])}</line>`:''}
+ ${L('p','k2','bk')}${L('k2','f2','bk')}${L('n','p')}${L('p','k')}${L('k','f')}${L('n','e')}${L('e','w')}${C('h',6,'hd')}${tags.includes('db')?C('w',4.5,'dbl'):''}</svg>`}
+const SPLITS={ppl:{n:'Push / Pull / Legs',d:'3 or 6 days a week',days:[['Push',['bench','ohp','incdb','lat','push','ohext']],['Pull',['dl','pull','crow','face','curl','hammer']],['Legs',['squat','rdl','lp','lcurl','calf','hlr']]]},
+ul:{n:'Upper / Lower',d:'4 days a week',days:[['Upper A',['bench','row','ohp','pull','curl','push']],['Lower A',['squat','rdl','lext','lcurl','calf','plank']],['Upper B',['incdb','crow','arnold','face','hammer','ohext']],['Lower B',['dl','lp','lunge','hip','calf','hlr']]]},
+fb:{n:'Full body',d:'3 days a week',days:[['Full body A',['squat','bench','row','lat','plank']],['Full body B',['dl','ohp','pull','lunge','curl']],['Full body C',['lp','incdb','crow','face','hlr']]]},
+bro:{n:'Bro split',d:'5 days a week',days:[['Chest',['bench','incdb','dips','fly','push']],['Back',['dl','pull','row','crow','shrug']],['Shoulders',['ohp','arnold','lat','rdelt','face']],['Arms',['curl','push','hammer','ohext','dips']],['Legs',['squat','rdl','lp','lcurl','calf']]]},
+arn:{n:'Arnold split',d:'6 days a week',days:[['Chest + Back',['bench','row','incdb','pull','fly']],['Shoulders + Arms',['ohp','lat','curl','push','hammer','ohext']],['Legs',['squat','rdl','lp','lcurl','calf','hlr']]]}};
+function body(on,w){const a=m=>on.includes(m)?'m on':'m',E=(cx,cy,rx,ry,m)=>`<ellipse class="${m?a(m):'b'}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`,P=(d,m)=>`<path class="${m?a(m):'b'}" d="${d}"/>`,R=(x,y,ww,h,m)=>`<rect class="${a(m)}" x="${x}" y="${y}" width="${ww}" height="${h}" rx="4"/>`;
+ const fig=(o,front)=>`<g transform="translate(${o},0)">${E(50,16,10,11)}${front?
+ P('M42,28 L58,28 L64,34 L36,34 Z','traps')+E(31,40,8,7,'shoulders')+E(69,40,8,7,'shoulders')+R(36,34,13,16,'chest')+R(51,34,13,16,'chest')+E(26,57,5,10,'biceps')+E(74,57,5,10,'biceps')+E(22,79,4.5,11,'forearms')+E(78,79,4.5,11,'forearms')+R(41,52,18,27,'abs')+P('M38,81 L62,81 L64,92 L36,92 Z')+E(42,113,8,20,'quads')+E(58,113,8,20,'quads')+E(42,152,5.5,14,'calves')+E(58,152,5.5,14,'calves')
+ :P('M40,28 L60,28 L68,40 L50,48 L32,40 Z','traps')+E(31,40,8,7,'shoulders')+E(69,40,8,7,'shoulders')+P('M37,46 L63,46 L60,74 L50,79 L40,74 Z','back')+E(26,57,5,10,'triceps')+E(74,57,5,10,'triceps')+E(22,79,4.5,11,'forearms')+E(78,79,4.5,11,'forearms')+E(43,90,8,8,'glutes')+E(57,90,8,8,'glutes')+E(42,117,7.5,17,'hamstrings')+E(58,117,7.5,17,'hamstrings')+E(42,151,6,13,'calves')+E(58,151,6,13,'calves')}
+ ${E(42,171,6,3)}${E(58,171,6,3)}<text x="50" y="186">${front?'FRONT':'BACK'}</text></g>`;
+ return `<svg class="body" viewBox="0 0 200 190" width="${w}" role="img" aria-label="Muscles worked: ${on.map(m=>MUSC[m]).join(', ')}">${fig(0,1)}${fig(100,0)}</svg>`}
 const RANKS=[[50,'S','Monarch of Habit'],[35,'A','Elite'],[20,'B','Veteran'],[10,'C','Challenger'],[5,'D','Initiate'],[1,'E','Awakened']];
 const PHASES=['Awakening','Ascent','Mastery'];
 
@@ -150,33 +231,114 @@ const save=()=>{S.up=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}c
 const today=()=>dkey();
 const dayN=()=>S.start?diff(S.start,today())+1:1;
 const phase=()=>{const n=dayN();return n<=22?0:n<=44?1:2};
-const qText=q=>q.t?q.t[phase()]:q.text;
-const qGoal=q=>q.g?q.g[phase()]:null;
+const def=q=>POOL.find(p=>p.b===q.id);
+const nOf=k=>diff(S.start,k)+1;
+const goalAt=(q,n)=>{const p=def(q);if(!p)return null;const[a,b,s]=p.r,t=Math.min(1,Math.max(0,(n-1)/65));return +Math.max(a,Math.round((a+(b-a)*t**1.3)/s)*s).toFixed(2)};
+const qGoal=q=>goalAt(q,dayN());
+const qText=q=>{const p=def(q);return p?p.f(qGoal(q)):q.text};
+const qM=q=>{const p=def(q);return p?p.m:null};
+const unlocked=n=>2+Math.floor((n-1)/7);
+const active=(n=dayN())=>{const pq=S.quests.filter(def);return pq.slice(0,unlocked(n)).concat(S.quests.filter(q=>!def(q)))};
 const rec=(k=today())=>{const r=S.days[k]||(S.days[k]={done:[]});r.m=r.m||{};return r};
 const levelOf=xp=>{let l=1,need=100;while(xp>=need){xp-=need;l++;need=100+(l-1)*40}return{lvl:l,cur:xp,need}};
 const rankOf=l=>RANKS.find(r=>l>=r[0]);
 const qualifies=(r,n)=>n>0&&r.done.length/n>=(S.hard?1:.8);
-const liveStreak=()=>S.streak+(qualifies(rec(),S.quests.length)?1:0);
+const doneOf=(r,n)=>{const ids=active(n).map(q=>q.id);return r.done.filter(id=>ids.includes(id)).length};
+const qualDay=(k)=>{const r=S.days[k]||{done:[]},n=nOf(k),tot=active(n).length;return qualifies({done:{length:doneOf(r,n)}},tot)};
+const liveStreak=()=>S.streak+(qualDay(today())?1:0);
 
 function rollover(){if(!S.start)return;const t=today();if(!S.last||S.last>t){S.last=t;return}
  let d=S.last,lost=0,brk=false;
- while(d<t){const r=S.days[d]||{done:[]};if(qualifies(r,S.quests.length)){S.streak++;S.best=Math.max(S.best,S.streak)}else{if(S.streak>0)brk=true;S.streak=0;if(S.hard){S.xp=Math.max(0,S.xp-50);lost+=50}}d=addD(d,1)}
- if(S.last!==t){if(S.hard&&lost)S.alert=`Daily quests failed. Penalty applied: -${lost} XP. Streak reset.`;else if(brk)S.alert='Daily quests were not cleared. Your streak has been reset.';S.last=t;save()}}
+ while(d<t){if(qualDay(d)){S.streak++;S.best=Math.max(S.best,S.streak)}else{if(S.streak>0)brk=true;S.streak=0;if(S.hard){S.xp=Math.max(0,S.xp-50);lost+=50}}d=addD(d,1)}
+ if(S.last!==t){if(S.hard&&lost)S.alert=`Daily quests failed. Penalty applied: -${lost} XP. Streak reset.`;else if(brk)S.alert='Daily quests were not cleared. Your streak has been reset.';
+  if(active(nOf(t)).length>active(nOf(addD(t,-1))).length)S.unlock=true;S.last=t;save()}}
 
-function notify(t,s){const n=document.createElement('div');n.className='note';n.innerHTML=`<div class="hud">[ SYSTEM ]</div><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}`;const ns=$('#notes');ns.appendChild(n);while(ns.children.length>3)ns.firstChild.remove();setTimeout(()=>n.remove(),3200)}
+/* ---------- audio: every sound is synthesized in code ---------- */
+let AC=null,NZ=null,penPlayed=false;
+function ac(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
+ AC=new C();const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;NZ=b}
+ if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function osc(t,f,dur,type,vol,dest,f2,att){const c=AC,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.35);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(att||.006));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(dest||c.destination);o.start(t);o.stop(t+dur+.05)}
+function nz(t,dur,vol,freq,q,dest,typ){const c=AC;if(!NZ)return;const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=NZ;fl.type=typ||'bandpass';fl.frequency.value=freq;fl.Q.value=q||1;
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl).connect(g).connect(dest||c.destination);s.start(t,Math.random()*.5);s.stop(t+dur+.02)}
+const tone=(f,at,dur,type,vol,f2)=>osc(AC.currentTime+at,f,dur,type,vol,null,f2);
+const sfxOn=()=>S.sfx!==false&&!!ac();
+const SFX={
+ tap:()=>{if(sfxOn())tone(1800,0,.035,'square',.02)},
+ note:()=>{if(sfxOn())tone(1400,0,.1,'sine',.06,2100)},
+ quest:()=>{if(!sfxOn())return;tone(660,0,.12,'triangle',.14);tone(990,.07,.2,'triangle',.14);tone(1980,.12,.4,'sine',.05)},
+ clear:()=>{if(!sfxOn())return;[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.32,'triangle',.11))},
+ level:()=>{if(!sfxOn())return;nz(AC.currentTime,.7,.12,700,.7,null,'lowpass');[392,523,659,784,1047].forEach((f,i)=>tone(f,.05+i*.09,.45,'sawtooth',.05));[523,659,784].forEach(f=>tone(f,.55,1.5,'triangle',.09));tone(2093,.6,1.3,'sine',.04)},
+ card:()=>{if(!sfxOn())return;for(let i=0;i<6;i++)tone(1200+i*260,i*.045,.28,'sine',.05);nz(AC.currentTime,.45,.04,6000,1)},
+ unlock:()=>{if(!sfxOn())return;tone(440,0,.15,'square',.05);tone(880,.12,.45,'triangle',.12,1320)},
+ penalty:()=>{if(!sfxOn())return;tone(220,0,.35,'sawtooth',.12,90);tone(110,.25,.7,'square',.08,55)},
+ done:()=>{if(!sfxOn())return;[880,660,880].forEach((f,i)=>tone(f,i*.22,.55,'sine',.12))},
+ breath:p=>{if(sfxOn())tone([330,392,294,392][p],0,.7,'sine',.035)}};
+
+/* original dark trap loop, 140 BPM half-time, F# minor: 808 glides, hat rolls, clap, airy pad, delayed bell */
+const BGM={on:false,timer:0,step:0,next:0,want:false},SPB=60/140/4;
+const PROG=[[46.25,[185,220,277.2]],[36.71,[146.8,185,220]],[41.2,[164.8,207.7,246.9]],[34.65,[138.6,164.8,207.7]]];
+const LEAD=[740,880,1109,988,880,1319,1109,740];
+function beat(s,t){const b=BGM.bus,pos=s%16,bar=Math.floor(s/16),ch=PROG[Math.floor(bar/2)%4],roll=bar%4===3&&pos>=12;
+ if(pos%2===0||roll)nz(t,.04,pos%4===2?.05:.03,8000,1,b,'highpass');if(roll)nz(t+SPB/2,.035,.025,8000,1,b,'highpass');
+ if(pos===8){nz(t,.2,.16,1500,.8,b);nz(t+.012,.14,.1,1900,.8,b)}
+ if(pos===0||(pos===10&&bar%2===0)||(pos===7&&bar%2===1)){osc(t,ch[0]*2.2,pos===0?1.1:.55,'sine',.55,b,ch[0]);osc(t,ch[0]*4,.03,'triangle',.15,b)}
+ if(pos===0&&bar%2===0){const c=AC,lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=750;lp.connect(b);ch[1].forEach(f=>[-6,6].forEach(dt=>{const o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.022,t+.9);g.gain.setValueAtTime(.022,t+SPB*28);g.gain.linearRampToValueAtTime(.0001,t+SPB*32);o.connect(g).connect(lp);o.start(t);o.stop(t+SPB*32+.05)}))}
+ if(bar%2===1&&(pos===0||pos===6||pos===12)){const f=LEAD[(bar*3+pos/6)%LEAD.length];osc(t,f,1.1,'sine',.05,b);osc(t,f,1.1,'sine',.035,BGM.fx);osc(t,f*2,.5,'sine',.012,b)}}
+/* the player's own songs: stored on this phone only (IndexedDB), never uploaded */
+const MUS={list:[],i:0,el:null,url:null};
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('ascend-music',1);r.onupgradeneeded=()=>r.result.createObjectStore('songs',{autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function songsLoad(){try{const db=await idb();return await new Promise(res=>{const out=[],cur=db.transaction('songs').objectStore('songs').openCursor();cur.onsuccess=()=>{const c=cur.result;if(c){out.push({name:c.value.name,blob:c.value.blob});c.continue()}else res(out)};cur.onerror=()=>res(out)})}catch(e){return[]}}
+async function songsAdd(files){const db=await idb();await new Promise((res,rej)=>{const tx=db.transaction('songs','readwrite');for(const f of files)tx.objectStore('songs').add({name:f.name,blob:f});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});MUS.list=await songsLoad()}
+async function songsClear(){const db=await idb();await new Promise(res=>{const tx=db.transaction('songs','readwrite');tx.objectStore('songs').clear();tx.oncomplete=res});MUS.list=[];if(BGM.song)bgmStop()}
+function songPlay(){const s=MUS.list[MUS.i%MUS.list.length];if(!s)return;if(!MUS.el){MUS.el=new Audio();MUS.el.addEventListener('ended',()=>{MUS.i=(MUS.i+1)%MUS.list.length;songPlay();if(view==='today')render()})}
+ if(MUS.url)URL.revokeObjectURL(MUS.url);MUS.url=URL.createObjectURL(s.blob);MUS.el.src=MUS.url;MUS.el.volume=.6;MUS.el.play().catch(()=>{})}
+const songName=()=>{const s=MUS.list[MUS.i%MUS.list.length];return s?s.name.replace(/\.[a-z0-9]+$/i,''):''};
+function bgmStart(){if(BGM.on)return;if(MUS.list.length){BGM.on=true;BGM.song=true;songPlay();return}const c=ac();if(!c)return;BGM.on=true;const bus=c.createGain();bus.gain.setValueAtTime(.0001,c.currentTime);bus.gain.exponentialRampToValueAtTime(.3,c.currentTime+1.5);bus.connect(c.destination);
+ const dl=c.createDelay(1),fb=c.createGain(),lp=c.createBiquadFilter();dl.delayTime.value=SPB*3;fb.gain.value=.35;lp.type='lowpass';lp.frequency.value=2500;dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(bus);
+ Object.assign(BGM,{bus,fx:dl,fxo:lp,next:c.currentTime+.15,step:0});
+ BGM.timer=setInterval(()=>{while(BGM.next<AC.currentTime+.15){beat(BGM.step,BGM.next);BGM.next+=SPB;BGM.step=(BGM.step+1)%256}},30)}
+function bgmStop(){if(!BGM.on)return;BGM.on=false;if(BGM.song){BGM.song=false;if(MUS.el)MUS.el.pause();return}clearInterval(BGM.timer);const b=BGM.bus,o=BGM.fxo,c=AC;b.gain.setValueAtTime(Math.max(b.gain.value,.0002),c.currentTime);b.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.6);setTimeout(()=>{b.disconnect();o.disconnect()},900)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(BGM.on){bgmStop();BGM.want=true}}else if(BGM.want&&S.bgm){BGM.want=false;bgmStart()}});
+
+/* Spotify remote (Web API, PKCE; tokens stay on this phone) */
+const SP={tok:null,now:null},REDIR=location.origin+location.pathname;
+const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},lsD=k=>{try{localStorage.removeItem(k)}catch(e){}};
+try{SP.tok=JSON.parse(lsG('ascend.sp'))}catch(e){}
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function spConnect(){const v=b64u(crypto.getRandomValues(new Uint8Array(48)));lsS('ascend.spv',v);const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:S.spId,response_type:'code',redirect_uri:REDIR,code_challenge_method:'S256',code_challenge:ch,scope:'user-read-playback-state user-modify-playback-state user-read-currently-playing'})}
+async function spToken(body){const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(body)});if(!r.ok)throw new Error('token');
+ const j=await r.json();SP.tok={a:j.access_token,r:j.refresh_token||(SP.tok&&SP.tok.r),e:Date.now()+(j.expires_in-60)*1000};lsS('ascend.sp',JSON.stringify(SP.tok))}
+function spOut(){SP.tok=null;SP.now=null;lsD('ascend.sp')}
+async function spApi(path,method,body){if(!SP.tok)return null;if(Date.now()>SP.tok.e){try{await spToken({grant_type:'refresh_token',refresh_token:SP.tok.r,client_id:S.spId})}catch(e){spOut();return null}}
+ const r=await fetch('https://api.spotify.com/v1/me/player'+path,{method:method||'GET',headers:Object.assign({Authorization:'Bearer '+SP.tok.a},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined});
+ if(r.status===204)return{};if(r.status===404)return{noDevice:true};if(r.status===401){spOut();return null}if(r.status===403)return{premium:true};
+ const t=await r.text();try{return t?JSON.parse(t):{}}catch(e){return{}}}
+function spHTML(){if(!SP.tok)return'';const n=SP.now,uri=spUri();
+ return `<section class="win" id="spw"><div class="wh"><span>SPOTIFY</span><em>${n?(n.playing?'PLAYING':'PAUSED'):'IDLE'}</em></div>
+ <div class="row" style="flex-wrap:nowrap">${n&&n.img&&/^https:\/\//.test(n.img)?`<img src="${esc(n.img)}" alt="" width="56" height="56" style="border-radius:3px;box-shadow:var(--glow);flex:none">`:''}<div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n?esc(n.name):'Nothing playing'}</b><span class="mini">${n?esc(n.artist):'Open Spotify on your phone and start a song'}</span></div></div>
+ <div class="row" style="margin-top:10px"><button class="btn sm" data-act="spprev" aria-label="Previous track">◀◀</button><button class="btn sm pri" data-act="spplay">${n&&n.playing?'PAUSE':'PLAY'}</button><button class="btn sm" data-act="spnext" aria-label="Next track">▶▶</button>${uri?'<button class="btn sm" data-act="splist">MY PLAYLIST</button>':''}</div></section>`}
+async function spNow(){const j=await spApi('');SP.now=j&&j.item?{name:j.item.name,artist:(j.item.artists||[]).map(a=>a.name).join(', '),img:(((j.item.album||{}).images)||[]).slice(-2)[0]?.url,playing:!!j.is_playing}:null;
+ const el=document.getElementById('spw');if(el&&view==='today')el.outerHTML=spHTML()}
+const spUri=()=>{const m=/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|artist)\/([A-Za-z0-9]+)/.exec(S.music||'');return m?'spotify:'+m[1]+':'+m[2]:null};
+function spCmd(path,method,body){spApi(path,method,body).then(r=>{if(r&&r.noDevice)notify('Open Spotify first','Start any song in the Spotify app, then try again');else if(r&&r.premium)notify('Spotify Premium needed','Spotify only allows remote control on Premium');setTimeout(()=>spNow().catch(()=>{}),700)}).catch(()=>notify('Spotify did not respond','Check your connection'))}
+
+function notify(t,s,snd='note'){if(snd)SFX[snd]();const n=document.createElement('div');n.className='note';n.innerHTML=`<div class="hud">[ SYSTEM ]</div><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}`;const ns=$('#notes');ns.appendChild(n);while(ns.children.length>3)ns.firstChild.remove();setTimeout(()=>n.remove(),3200)}
 function modal(h){const m=$('#modal');m.innerHTML=h?`<div class="win">${h}</div>`:'';m.classList.toggle('show',!!h)}
 
 function toggle(id,auto){const r=rec(),q=S.quests.find(x=>x.id===id);if(!q)return;const i=r.done.indexOf(id),l0=levelOf(S.xp).lvl;
- if(i<0){r.done.push(id);S.xp+=q.xp;S.stats[q.a]=(S.stats[q.a]||0)+1;notify((auto?'Verified: ':'Quest complete: ')+qText(q),`+${q.xp} XP · ${AREAS[q.a][1]} +1`)}
- else{if(auto)return;r.done.splice(i,1);S.xp=Math.max(0,S.xp-q.xp);S.stats[q.a]=Math.max(0,(S.stats[q.a]||0)-1)}
+ if(i<0){r.done.push(id);S.xp+=q.xp;S.stats[q.a]=(S.stats[q.a]||0)+1;notify((auto?'Verified: ':'Quest complete: ')+qText(q),`+${q.xp} XP · ${AREAS[q.a][1]} +1`,'quest')}
+ else{if(auto)return;SFX.tap();r.done.splice(i,1);S.xp=Math.max(0,S.xp-q.xp);S.stats[q.a]=Math.max(0,(S.stats[q.a]||0)-1)}
  const l1=levelOf(S.xp).lvl;
- if(l1>l0){const rk=rankOf(l1);setTimeout(()=>modal(`<div class="lvup"><div class="hud" style="color:var(--line)">[ SYSTEM ]</div><div class="big">LEVEL UP</div><p class="hud" style="font-size:22px;margin:10px 0 2px">LEVEL ${l1} · RANK ${rk[1]}</p><p class="mini">${esc(rk[2])}</p><button class="btn pri" data-act="close">CONTINUE</button></div>`),500)}
- if(i<0&&r.done.length===S.quests.length)setTimeout(()=>notify('All daily quests cleared','Streak secured for today'),900);
+ if(l1>l0){const rk=rankOf(l1);setTimeout(()=>{SFX.level();modal(`<div class="lvup"><div class="hud" style="color:var(--line)">[ SYSTEM ]</div><div class="big">LEVEL UP</div><p class="hud" style="font-size:22px;margin:10px 0 2px">LEVEL ${l1} · RANK ${rk[1]}</p><p class="mini">${esc(rk[2])}</p><button class="btn pri" data-act="close">CONTINUE</button></div>`)},500)}
+ if(i<0&&doneOf(r,dayN())===active().length)setTimeout(()=>{notify('All daily quests cleared','Streak secured for today',null);SFX.clear()},900);
  save()}
-function autoCheck(){const r=rec();let ch=false;S.quests.forEach(q=>{if(q.m&&!r.done.includes(q.id)&&(r.m[q.m]||0)>=qGoal(q)){toggle(q.id,true);ch=true}});return ch}
+function autoCheck(){const r=rec();let ch=false;active().forEach(q=>{const m=qM(q);if(m&&!r.done.includes(q.id)&&(r.m[m]||0)>=qGoal(q)){toggle(q.id,true);ch=true}});return ch}
 function addMetric(k,v,set){const r=rec();r.m[k]=set?v:(r.m[k]||0)+v;autoCheck();save()}
 
-function generate(areas){const per=areas.length>3?1:2;const out=[];areas.forEach(a=>POOL.filter(p=>p.a===a).slice(0,per).forEach(p=>out.push({id:p.b,a:p.a,xp:p.xp,t:p.t,g:p.g,m:p.m})));return out}
+function generate(areas){const per=areas.length>3?1:2,out=[];for(let i=0;i<per;i++)areas.forEach(a=>{const p=POOL.filter(x=>x.a===a)[i];if(p)out.push({id:p.b,a:p.a,xp:p.xp})});return out}
 
 function toNum(k,s){s=s.replace(/[.,:]+$/,'');
  if(k==='sleep'&&/^\d+:\d{2}/.test(s)){const p=s.split(':').map(Number);return p[0]+(p[1]||0)/60+(p[2]||0)/3600}
@@ -188,7 +350,7 @@ function toNum(k,s){s=s.replace(/[.,:]+$/,'');
  return v}
 function parseHealth(txt){const o={};const re=/(steps|sleep|exercise|energy)\s*[=:]\s*([\d.,:]+)/gi;let m;
  while((m=re.exec(txt))){const k=m[1].toLowerCase(),v=toNum(k,m[2]);if(v!=null)o[k]=v}return o}
-function importHealth(txt){const o=parseHealth(txt||''),ks=Object.keys(o);if(!ks.length)return false;ks.forEach(k=>rec().m[k]=o[k]);const c=autoCheck();save();notify('Health data synced',ks.length+' values imported'+(c?'':' · no new quests cleared'));return true}
+function importHealth(txt){const o=parseHealth(txt||''),ks=Object.keys(o);if(!ks.length)return false;ks.forEach(k=>rec().m[k]=o[k]);const c=autoCheck();save();notify('Health data synced',ks.length+' values imported'+(c?'':' · no new quests cleared'),c?null:'unlock');return true}
 
 /* ---------- views ---------- */
 function vOnboard(){const s=ob.step;
@@ -205,12 +367,16 @@ function vOnboard(){const s=ob.step;
  const qs=generate(ob.areas);
  return `<h1>YOUR 66-DAY PROGRAM</h1><section class="win"><div class="wh"><span>PROGRAM GENERATED</span></div>
  <p class="sub">Quests get harder at each phase: ${PHASES.map((p,i)=>`<b style="color:var(--ink)">${p}</b> (days ${i*22+1}–${i*22+22})`).join(', ')}.</p>
- <ul class="ql">${qs.map(q=>`<li class="q" style="cursor:default"><span class="box"></span><span class="qt">${esc(q.t[0])}<small>${AREAS[q.a][1]} · then ${esc(q.t[1])} → ${esc(q.t[2])}</small></span><span class="qx">+${q.xp}</span></li>`).join('')}</ul>
+ <p class="sub">Day 1 starts easy with 2 quests. A new quest unlocks every week, and every target rises a little each day.</p>
+ <ul class="ql">${qs.map((q,i)=>{const p=def(q),u=i<2?1:1+7*(i-1);return `<li class="q" style="cursor:default"><span class="box"></span><span class="qt">${esc(p.f(goalAt(q,u)))}<small>${AREAS[q.a][1]} · ${u===1?'from day 1':'unlocks day '+u} · day 66: ${esc(p.f(goalAt(q,66)))}</small></span><span class="qx">+${q.xp}</span></li>`}).join('')}</ul>
  <button class="btn pri full" data-act="start" style="margin-top:14px">BEGIN DAY 1</button></section>`}
 
-function vToday(){const L=levelOf(S.xp),rk=rankOf(L.lvl),r=rec(),n=dayN(),qs=S.quests,dn=qs.filter(q=>r.done.includes(q.id)).length;
+function vToday(){const L=levelOf(S.xp),rk=rankOf(L.lvl),r=rec(),n=dayN(),qs=active(),dn=qs.filter(q=>r.done.includes(q.id)).length,locked=S.quests.filter(def).length-S.quests.filter(def).slice(0,unlocked(n)).length;
+ if(S.unlock){S.unlock=false;save();const nq=S.quests.filter(def)[unlocked(n)-1];if(nq)setTimeout(()=>{notify('New quest unlocked',qText(nq),null);SFX.unlock()},500)}
  const ci=(diff('2026-01-01',today())%CARDS.length+CARDS.length)%CARDS.length,c=CARDS[ci],got=S.cards.includes(ci);
  return `${S.alert?`<section class="win alert"><div class="wh"><span>PENALTY NOTICE</span></div><p style="margin:0 0 10px">${esc(S.alert)}</p><button class="btn red sm" data-act="ack">ACKNOWLEDGE</button></section>`:''}
+ <div class="row" style="justify-content:flex-end;gap:6px">${BGM.song?`<span class="mini" style="margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">♪ ${esc(songName())}</span><button class="btn sm" data-act="skip">NEXT</button>`:''}<button class="btn sm${S.bgm?' pri':''}" data-act="bgm" aria-pressed="${!!S.bgm}">♪ ${MUS.list.length?'MUSIC':'BEAT'} ${S.bgm?'ON':'OFF'}</button>${S.music?`<a class="btn sm" href="${esc(S.music)}" target="_blank" rel="noopener">MY PLAYLIST</a>`:''}</div>
+ ${spHTML()}
  <section class="win"><div class="wh"><span>STATUS</span></div>
  <div class="srow"><div><small>LEVEL</small><b>${L.lvl}</b></div><div><small>RANK</small><b class="rank">${rk[1]}</b></div><div><small>STREAK</small><b>${liveStreak()}<i>d</i></b></div><div><small>DAY</small><b>${Math.min(n,66)}<i>/66</i></b></div></div>
  <p class="who"><b>${esc(S.name||'Player')}</b> · ${esc(rk[2])}${S.hard?' · <span style="color:var(--red)">Hard Mode</span>':''}</p>
@@ -218,13 +384,114 @@ function vToday(){const L=levelOf(S.xp),rk=rankOf(L.lvl),r=rec(),n=dayN(),qs=S.q
  ${n>66?`<section class="win"><div class="wh"><span>PROGRAM CLEARED</span></div><p style="margin:0">You finished all 66 days. The system keeps running: your quests stay at Mastery level.</p></section>`:''}
  <section class="win"><div class="wh"><span>DAILY QUEST</span><em>${dn}/${qs.length}</em></div>
  <p class="sub">Phase: ${PHASES[phase()]} · clear ${S.hard?'all':'80%'} to keep your streak</p>
- <ul class="ql">${qs.map(q=>{const on=r.done.includes(q.id),g=qGoal(q),v=r.m[q.m]||0;
-  return `<li><button class="q ${on?'on':''}" data-act="q" data-id="${esc(q.id)}"><span class="box"></span><span class="qt">${esc(qText(q))}<small>${AREAS[q.a][1]}${q.m?` · ${fv(q.m,Math.min(v,g))}/${fv(q.m,g)} ${MU[q.m]}${['steps','energy','exercise','sleep'].includes(q.m)?' · Health':' · auto'}`:''}</small></span><span class="qx">+${q.xp}</span></button></li>`}).join('')||'<p class="mini">No quests yet. Add some under Status.</p>'}</ul>
+ <ul class="ql">${qs.map(q=>{const on=r.done.includes(q.id),g=qGoal(q),m=qM(q),v=r.m[m]||0;
+  return `<li><button class="q ${on?'on':''}" data-act="q" data-id="${esc(q.id)}"><span class="box"></span><span class="qt">${esc(qText(q))}<small>${AREAS[q.a][1]}${m?` · ${fv(m,Math.min(v,g))}/${fv(m,g)} ${MU[m]}${['steps','energy','exercise','sleep'].includes(m)?' · Health':' · auto'}`:''}</small></span><span class="qx">+${q.xp}</span></button></li>`}).join('')||'<p class="mini">No quests yet. Add some under Status.</p>'}</ul>
+ ${locked>0?`<p class="mini" style="margin:10px 0 0">${locked} more quest${locked>1?'s':''} locked · next unlocks on day ${1+7*(unlocked(n)-1)}</p>`:''}
  ${S.hard&&dn<qs.length?`<p class="warn">Warning: unfinished quests at midnight trigger a penalty.</p>`:''}</section>
  <section class="win"><div class="wh"><span>DAILY CARD</span></div>${got?`<div class="card open"><div class="cat">${c[0].toUpperCase()}</div><p>${esc(c[1])}</p></div>`:`<button class="card" data-act="card" data-i="${ci}"><div class="cat">A CARD HAS ARRIVED</div><p style="color:var(--mute)">Tap to reveal</p></button>`}</section>`}
 
-function vProgram(){const n=dayN();let cells='';for(let i=1;i<=66;i++){const k=addD(S.start,i-1),r=S.days[k];let c='';if(i<n)c=r&&qualifies(r,S.quests.length)?'ok':'bad';else if(i===n)c='now';cells+=`<div class="cell ${c}">${i}</div>`}
- const past=Math.max(0,Math.min(n-1,66));let ok=0;for(let i=0;i<past;i++){const r=S.days[addD(S.start,i)];if(r&&qualifies(r,S.quests.length))ok++}
+/* quit bad habits */
+const VICES={smoke:'Smoking / vaping',drink:'Alcohol',weed:'Weed',porn:'Porn',gamble:'Gambling',scroll:'Doomscrolling',junk:'Junk food',custom:'Something else'};
+const MILES=[1,3,7,14,30,60,90,180,365];
+const SMOKE_NOTES={1:'Within a day, carbon monoxide in your blood drops back toward normal.',3:'Taste and smell start to come back.',7:'One week. Cravings get shorter and less frequent from here.',14:'Circulation and lung function are improving.',30:'Coughing and shortness of breath are easing.',90:'Lung function keeps improving over these months.',365:'One year: your extra risk of heart disease is about half that of a smoker.'};
+const GEN_NOTES={1:'First day done. That is the hardest one.',3:'Cravings often peak around now. Ride them out.',7:'One full week. Your brain is starting to rewire.',14:'Two weeks. The habit loop is weakening.',30:'One month. Sleep, mood and focus usually feel clearly better.',60:'Two months. This is becoming who you are.',90:'Ninety days. The new default.',180:'Half a year clean.',365:'One full year. Legendary.'};
+const SWAPS={smoke:['Drink a big glass of cold water','Chew gum or eat a crunchy snack','Take 10 slow deep breaths','Walk outside for 5 minutes'],drink:['Make a fizzy drink or tea instead','Text a friend','Go for a walk','Eat something proper'],weed:['Do 20 push-ups','Take a cold shower','Call someone','Get out of the room you use in'],
+ porn:['Leave the room you are in','Put the phone in another room','Do 20 push-ups or squats','Cold water on your face'],gamble:['Delete or block the app','Move the money to savings','Call a friend','Go outside'],scroll:['Put the phone face down across the room','Read 5 pages','Stretch for 2 minutes','Go outside'],junk:['Drink a glass of water','Eat fruit or protein first','Brush your teeth','Wait 10 minutes'],custom:['Take 10 slow breaths','Go for a walk','Drink water','Text a friend']};
+const URGE={on:false,end:0,qi:-1};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const hh=h=>String(Math.floor(h)).padStart(2,'0')+':00';
+/* cut-down plan: one fewer allowed day each week, allowed hours shrink by 1 h per week from the morning */
+const tWeek=(q,k=today())=>Math.floor(diff(q.plan.s,k)/7);
+const tDays=(q,w)=>Math.max(0,q.plan.d0-1-w);
+const tWin=(q,w)=>[Math.min(q.plan.to-2,q.plan.from+w),q.plan.to];
+const tAllowed=(q,k)=>{const w=tWeek(q,k),n=tDays(q,w),i=diff(q.plan.s,k)%7;return n>0&&Math.floor((i+1)*n/7)>Math.floor(i*n/7)};
+function tNow(q){const w=tWeek(q),[a,b]=tWin(q,w),now=new Date(),h=now.getHours()+now.getMinutes()/60;
+ if(!tAllowed(q,today())){let k=today(),j=0;do{k=addD(k,1);j++}while(j<8&&!tAllowed(q,k));return['no','Smoke-free day today',j<8?'Next allowed day: '+pk(k).toLocaleDateString('en-GB',{weekday:'long'})+' '+hh(tWin(q,tWeek(q,k))[0])+'–'+hh(b):'']}
+ if(h<a)return['no','Not yet','Your window opens at '+hh(a)];if(h>=b)return['no','Window closed for today','Done for today. Tomorrow is a new chance.'];return['ok','Allowed now','Until '+hh(b)+'. Fewer is still better.']}
+const tOff=q=>Object.entries(q.plan.log||{}).reduce((a,[k,arr])=>{const [x,y]=tWin(q,tWeek(q,k));return a+arr.filter(ms=>{const d=new Date(ms),h=d.getHours()+d.getMinutes()/60;return !tAllowed(q,k)||h<x||h>=y}).length},0);
+function tSaved(q){let s=0,k=q.plan.s;while(k<today()){if(!(q.plan.log||{})[k]||!q.plan.log[k].length)s+=q.cost||0;k=addD(k,1)}return s}
+const cleanMs=q=>Date.now()-q.start;
+const fmtClean=ms=>{const m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return d?`${d}d ${String(h).padStart(2,'0')}h ${String(mm).padStart(2,'0')}m`:`${h}h ${String(mm).padStart(2,'0')}m`};
+function quitMiles(){(S.quit||[]).forEach(q=>{
+ if(q.mode==='taper'){const w=tWeek(q);if(tDays(q,w)===0){q.mode='quit';q.start=pk(addD(q.plan.s,(q.plan.d0-1)*7)).getTime();q.ms=0;save();setTimeout(()=>notify('Cut-down plan complete','You are now fully '+q.name+'-free. Clean counter started.','unlock'),400)}return}
+ const d=Math.floor(cleanMs(q)/864e5);const hit=MILES.filter(x=>x<=d).pop()||0;if(hit>(q.ms||0)){q.ms=hit;giveXP(100,'Milestone: '+hit+' day'+(hit>1?'s':'')+' clean',(q.name)+' · +100 XP');save()}})}
+function vQuit(){const qs=S.quit||[];
+ return `<h1>QUIT</h1><p class="sub" style="margin:0">Break bad habits one day at a time. Slips happen. What counts is getting back up.</p>
+ ${qs.map((q,i)=>{if(q.mode==='taper'){const w=tWeek(q),n=tDays(q,w),[a,b]=tWin(q,w),st=tNow(q),ws=addD(q.plan.s,w*7),ck=(q.checks||{})[today()],lg=(q.plan.log||{})[today()]||[];
+  return `<section class="win"><div class="wh"><span>CUT DOWN: ${esc(q.name.toUpperCase())}</span><em>WEEK ${w+1} OF ${q.plan.d0-1}</em></div>
+  <div class="nowbox ${st[0]}"><b>${esc(st[1])}</b><span>${esc(st[2])}</span></div>
+  <div class="week">${Array.from({length:7},(_,j)=>{const k=addD(ws,j),ok=tAllowed(q,k),c=((q.plan.log||{})[k]||[]).length;return `<div class="day ${ok?'ok':'no'} ${k===today()?'now':''}"><small>${pk(k).toLocaleDateString('en-GB',{weekday:'short'})}</small><b>${ok?'OK':'NO'}</b>${c?`<small>${c}×</small>`:''}</div>`}).join('')}</div>
+  <div class="hv"><div><small>DAYS THIS WEEK</small><b>${n} of 7</b></div><div><small>ALLOWED HOURS</small><b>${hh(a)}–${hh(b)}</b></div><div><small>MONEY SAVED</small><b>${q.cost?inr(tSaved(q)):'–'}</b></div><div><small>OFF-PLAN</small><b>${tOff(q)}</b></div></div>
+  <p class="mini">Next week: ${Math.max(0,n-1)} day${n-1===1?'':'s'}, ${hh(tWin(q,w+1)[0])}–${hh(b)}. Fully ${esc(q.name.toLowerCase())}-free from ${pk(addD(q.plan.s,(q.plan.d0-1)*7)).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}.${lg.length?' Logged today: '+lg.length+'.':''}</p>
+  <div class="row"><button class="btn sm${ck?'':' pri'}" data-act="qcheck" data-i="${i}" ${ck?'disabled style="opacity:.5"':''}>${ck?'CHECKED IN':'ON PLAN TODAY +20'}</button><button class="btn sm" data-act="qlog" data-i="${i}">LOG ONE</button><button class="btn sm" data-act="qurge" data-i="${i}">URGE</button><button class="btn sm red" data-act="qslip" data-i="${i}">MORE</button></div></section>`}
+  const ms=cleanMs(q),d=ms/864e5,nx=MILES.find(x=>x>d)||365,pv=MILES.filter(x=>x<=d).pop()||0,pct=Math.min(100,(d-pv)/(nx-pv)*100),saved=(q.cost||0)*d,ck=(q.checks||{})[today()],notes=q.type==='smoke'?SMOKE_NOTES:GEN_NOTES;
+  return `<section class="win"><div class="wh"><span>NO ${esc(q.name.toUpperCase())}</span><em>BEST ${Math.max(q.best||0,Math.floor(d))}d</em></div>
+  <div class="timer" style="font-size:clamp(40px,12vw,56px);margin:4px 0 2px" id="ct-${i}">${fmtClean(ms)}</div><p class="mini" style="text-align:center;margin:0 0 10px">clean since ${new Date(q.start).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</p>
+  <div class="hv"><div><small>MONEY SAVED</small><b>${q.cost?inr(saved):'–'}</b></div><div><small>NEXT MILESTONE</small><b>${nx} day${nx>1?'s':''}</b></div></div>
+  <div class="bar"><span style="width:${pct.toFixed(1)}%"></span></div><p class="mini">${esc(notes[nx]||GEN_NOTES[nx]||'Keep going.')}</p>
+  <div class="row"><button class="btn sm${ck?'':' pri'}" data-act="qcheck" data-i="${i}" ${ck?'disabled style="opacity:.5"':''}>${ck?'CHECKED IN':'CLEAN TODAY +20'}</button><button class="btn sm" data-act="qurge" data-i="${i}">I HAVE AN URGE</button><button class="btn sm red" data-act="qslip" data-i="${i}">I SLIPPED</button></div></section>`}).join('')}
+ <section class="win"><div class="wh"><span>${qs.length?'ADD ANOTHER HABIT':'ADD A HABIT TO QUIT'}</span></div>
+ <label for="qt">HABIT</label><select id="qt">${Object.entries(VICES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+ <label for="qn">NAME (FOR "SOMETHING ELSE")</label><input id="qn" maxlength="24" placeholder="For example: Energy drinks">
+ <label for="qm">HOW DO YOU WANT TO QUIT?</label><select id="qm"><option value="now">Stop now (clean counter)</option><option value="taper">Cut down slowly (weekly schedule)</option></select>
+ <label for="qc">MONEY IT COSTS YOU PER DAY (OPTIONAL, ₹)</label><input id="qc" inputmode="decimal" placeholder="For example: 150">
+ <details id="qtap"><summary>Cut-down settings</summary>
+ <label for="qdays">DAYS A WEEK YOU DO IT NOW</label><select id="qdays">${[7,6,5,4,3,2].map(n=>`<option value="${n}">${n} days</option>`).join('')}</select>
+ <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="qf">EARLIEST TIME</label><select id="qf">${[8,9,10,11,12,13,14,15,16].map(h=>`<option value="${h}" ${h===12?'selected':''}>${hh(h)}</option>`).join('')}</select></div>
+ <div style="flex:1"><label for="qto">LATEST TIME</label><select id="qto">${[18,19,20,21,22,23].map(h=>`<option value="${h}" ${h===21?'selected':''}>${hh(h)}</option>`).join('')}</select></div></div>
+ <p class="mini">Each week you lose one allowed day and your window starts an hour later, until you hit zero.</p></details>
+ <label for="qr">WHY YOU ARE QUITTING</label><textarea id="qr" rows="2" maxlength="200" placeholder="Shown to you when an urge hits"></textarea>
+ <label for="qd">LAST TIME YOU DID IT</label><input id="qd" type="date" max="${today()}" value="${today()}">
+ <button class="btn pri full" data-act="qadd" style="margin-top:14px">START THE COUNTER</button></section>
+ <p class="mini">If quitting feels too heavy to do alone, a doctor or a local quitline can help a lot. If you drink heavily every day, talk to a doctor before stopping, because sudden withdrawal can be dangerous.</p>`}
+/* leaderboard by friend codes: no server, codes carry name/level/XP/streak */
+const pid=()=>S.pid||(S.pid=Math.random().toString(36).slice(2,10));
+function myCode(){const L=levelOf(S.xp);return 'ASC1.'+btoa(unescape(encodeURIComponent(JSON.stringify({i:pid(),n:S.name||'Player',l:L.lvl,x:S.xp,s:liveStreak(),b:Math.max(S.best,liveStreak()),d:dayN(),t:today()}))))}
+function readCodes(txt){const out=[],re=/ASC1\.([A-Za-z0-9+/=]+)/g;let m;while((m=re.exec(txt))){try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(o&&o.i&&typeof o.x==='number')out.push({i:String(o.i).slice(0,20),n:String(o.n||'Player').slice(0,24),l:+o.l||1,x:Math.max(0,+o.x||0),s:+o.s||0,b:+o.b||0,d:+o.d||0,t:String(o.t||'').slice(0,10)})}catch(e){}}return out}
+function vBoard(){const me={i:pid(),n:S.name||'Player',l:levelOf(S.xp).lvl,x:S.xp,s:liveStreak(),me:1},rows=[me].concat((S.friends||[]).filter(f=>f.i!==me.i)).sort((a,b)=>b.x-a.x);
+ return `<section class="win"><div class="wh"><span>LEADERBOARD</span><em>${rows.length} player${rows.length>1?'s':''}</em></div>
+ <table class="lb"><tbody>${rows.map((r,j)=>`<tr class="${r.me?'me':''}"><td class="r" style="width:28px">${j+1}</td><td>${esc(r.n)}${r.me?' (you)':''}${!r.me&&r.t&&r.t<today()?`<br><span class="mini">updated ${pk(r.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>`:''}</td><td class="r">LV ${r.l}</td><td class="r">${num(r.x)} XP</td><td class="r">${r.s}d</td>${r.me?'<td></td>':`<td class="r"><button class="btn sm" style="min-height:32px;padding:0 8px" data-act="fdel" data-id="${esc(r.i)}" aria-label="Remove ${esc(r.n)}">✕</button></td>`}</tr>`).join('')}</tbody></table>
+ <label for="mc">MY CODE</label><input id="mc" readonly value="${myCode()}" onfocus="this.select()">
+ <div class="row" style="margin-top:8px"><button class="btn sm pri" data-act="mcopy">COPY</button><button class="btn sm" data-act="mshare">SHARE</button><span class="mini" id="mcmsg"></span></div>
+ <label for="fc">ADD A FRIEND'S CODE</label><textarea id="fc" rows="2" placeholder="Paste one or more codes"></textarea><button class="btn sm" data-act="fadd" style="margin-top:8px">ADD TO BOARD</button>
+ <p class="mini">Friends open <b style="overflow-wrap:anywhere">${esc(location.origin+location.pathname)}</b>, then you swap codes on WhatsApp. Paste a newer code anytime to update their score.</p></section>`}
+
+function urgeModal(i){const q=S.quit[i];URGE.on=true;URGE.qi=i;URGE.end=Date.now()+120000;
+ modal(`<div class="wh"><span>RIDE THE WAVE</span></div><p class="mini" style="margin-top:0">Urges peak and pass, usually within minutes. Breathe with the circle until the timer ends.</p>
+ <div class="orb" id="uorb"><b id="ub">BREATHE IN</b></div><div class="timer" id="ut" style="font-size:48px">02:00</div>
+ ${q.reasons?`<p style="margin:0 0 8px"><span class="hud" style="color:var(--gold);font-size:13px">YOUR REASON</span><br>${esc(q.reasons)}</p>`:''}
+ <p class="hud" style="color:var(--line);font-size:13px;margin:8px 0 4px">DO ONE OF THESE NOW</p><ul style="margin:0 0 12px;padding-left:18px;color:var(--mute)">${(SWAPS[q.type]||SWAPS.custom).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+ <button class="btn full" data-act="uclose">CLOSE</button>`)}
+
+let gs={split:null,lvl:'beg'};
+const gDay=()=>{const sp=SPLITS[S.gym.split];return sp.days[S.gym.idx%sp.days.length]};
+const exSets=k=>Math.max(2,EX[k][2]-(S.gym.lvl==='beg'?1:0));
+const gCur=()=>{const g=S.gym;if(!g.cur||g.cur.d!==today())g.cur={d:today(),done:{}};return g.cur};
+function giveXP(n,t,s){const l0=levelOf(S.xp).lvl;S.xp+=n;notify(t,s,'clear');const l1=levelOf(S.xp).lvl;
+ if(l1>l0){const rk=rankOf(l1);setTimeout(()=>{SFX.level();modal(`<div class="lvup"><div class="hud" style="color:var(--line)">[ SYSTEM ]</div><div class="big">LEVEL UP</div><p class="hud" style="font-size:22px;margin:10px 0 2px">LEVEL ${l1} · RANK ${rk[1]}</p><p class="mini">${esc(rk[2])}</p><button class="btn pri" data-act="close">CONTINUE</button></div>`)},700)}}
+function vGym(){const g=S.gym;
+ if(!g||!g.split)return `<h1>GYM</h1><p class="sub" style="margin:0">Which split are you running? The system plans every session for you.</p>
+ <section class="win"><div class="wh"><span>CHOOSE YOUR SPLIT</span></div><div class="chips" style="grid-template-columns:1fr">${Object.entries(SPLITS).map(([k,s])=>`<button class="chip ${gs.split===k?'on':''}" data-act="gsplit" data-k="${k}"><b>${s.n.toUpperCase()}</b><small>${s.d} · ${s.days.map(d=>d[0]).join(' → ')}</small></button>`).join('')}</div>
+ <label>EXPERIENCE</label><div class="chips">${[['beg','BEGINNER','Fewer sets while you learn the lifts'],['int','INTERMEDIATE','Full volume']].map(([k,t,d])=>`<button class="chip ${gs.lvl===k?'on':''}" data-act="glvl" data-k="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+ <button class="btn pri full" data-act="gstart" style="margin-top:14px;${gs.split?'':'opacity:.4'}">BUILD MY PLAN</button></section>`;
+ const sp=SPLITS[g.split],cur=gCur(),day=gDay(),mus=[...new Set(day[1].flatMap(k=>EX[k][1]))],fin=!!cur.fin;
+ const total=day[1].reduce((a,k)=>a+exSets(k),0),done=fin?0:day[1].reduce((a,k)=>a+Math.min(cur.done[k]||0,exSets(k)),0);
+ return `<h1>GYM</h1><p class="sub" style="margin:0">${esc(sp.n)} · ${g.lvl==='beg'?'Beginner':'Intermediate'}</p>
+ ${fin?`<section class="win"><div class="wh"><span>WORKOUT COMPLETE</span></div><p style="margin:0">${esc(cur.name)} cleared today. Next session: <b>${esc(day[0])}</b>. Rest, eat, sleep.</p></section>`:''}
+ <section class="win"><div class="wh"><span>${fin?'NEXT':'TODAY'}: ${esc(day[0].toUpperCase())}</span><em>${fin?total+' sets':done+'/'+total+' sets'}</em></div>
+ <div class="bodywrap">${body(mus,'100%')}</div><div class="tags">${mus.map(m=>`<span>${MUSC[m]}</span>`).join('')}</div>
+ ${fin?'':`<div class="bar" style="margin-top:12px"><span style="width:${total?done/total*100:0}%"></span></div>`}</section>
+ ${day[1].map((k,i)=>{const e=EX[k],n=exSets(k),d=fin?0:cur.done[k]||0;return `<section class="win ex"><div class="exh"><div class="demo">${exAnim(k,'100%')}</div><div><b class="exn">${i+1}. ${esc(e[0])}</b><div class="mini">${n} sets × ${e[3]} reps · rest ${e[4]}</div><div class="mini">${e[1].map(m=>MUSC[m]).join(' · ')}</div></div></div>
+ <div class="row" style="margin-top:10px">${Array.from({length:n},(_,j)=>`<button class="set ${j<d?'on':''}" data-act="gset" data-k="${k}" data-j="${j}" aria-label="Set ${j+1}" ${fin?'disabled style="opacity:.4"':''}>${j+1}</button>`).join('')}
+ <label class="kg"><input id="w-${k}" inputmode="decimal" maxlength="8" value="${esc(g.w[k]||'')}" placeholder="kg" aria-label="Weight for ${esc(e[0])}"></label></div></section>`}).join('')}
+ ${fin?'':`<button class="btn pri full" data-act="gfin">FINISH WORKOUT · +60 XP</button>`}
+ <section class="win"><div class="wh"><span>ROTATION</span></div><div class="row">${sp.days.map((dd,i)=>`<button class="btn sm ${i===g.idx%sp.days.length?'pri':''}" data-act="gday" data-i="${i}">${esc(dd[0].toUpperCase())}</button>`).join('')}</div>
+ <p class="mini">Tap a day to train it instead. When you finish, the next one in the rotation comes up.</p>
+ ${g.hist.length?`<p class="mini">Recent: ${g.hist.slice(0,5).map(h=>esc(h.n)+' ('+pk(h.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+')').join(', ')}</p>`:''}
+ <button class="btn sm" data-act="gchange">CHANGE SPLIT</button></section>`}
+
+function vProgram(){const n=dayN();let cells='';for(let i=1;i<=66;i++){const k=addD(S.start,i-1);let c='';if(i<n)c=qualDay(k)?'ok':'bad';else if(i===n)c='now';cells+=`<div class="cell ${c}">${i}</div>`}
+ const past=Math.max(0,Math.min(n-1,66));let ok=0;for(let i=0;i<past;i++){if(qualDay(addD(S.start,i)))ok++}
  return `<h1>PROGRAM</h1><p class="sub" style="margin:0">Started ${pk(S.start).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}. ${Math.max(0,66-n)} days remaining.</p>
  <section class="win"><div class="wh"><span>66 DAYS</span><em>${ok}/${past||0}</em></div>${PHASES.map((p,i)=>`<div class="ph"><span>${p.toUpperCase()}</span><span>DAYS ${i*22+1}–${i*22+22}</span></div><div class="grid66">${cells.split('</div>').slice(i*22,i*22+22).join('</div>')}</div></div>`).join('')}</section>
  <section class="win"><div class="wh"><span>RECORDS</span></div><div class="hv"><div><small>CURRENT STREAK</small><b>${liveStreak()} days</b></div><div><small>BEST STREAK</small><b>${Math.max(S.best,liveStreak())} days</b></div><div><small>TOTAL XP</small><b>${num(S.xp)}</b></div><div><small>CLEAR RATE</small><b>${past?Math.round(ok/past*100):0}%</b></div></div></section>`}
@@ -254,11 +521,23 @@ function vTools(){const r=rec(),w=r.m.water||0,h=r.m;
  <div class="row"><button class="btn pri" data-act="w" data-d="1">+ GLASS</button><button class="btn" data-act="w" data-d="-1">UNDO</button></div></section>`}
 
 function vYou(){const mx=Math.max(10,...Object.values(S.stats));
- return `<h1>STATUS</h1>
+ return `<h1>STATUS</h1><button class="btn full" data-act="prog" style="margin-top:8px">VIEW 66-DAY PROGRAM</button>
+ ${vBoard()}
  <section class="win"><div class="wh"><span>STATS</span></div>${Object.entries(AREAS).map(([k,a])=>`<div class="stat"><span>${a[1]}</span><div class="bar"><span style="width:${(S.stats[k]||0)/mx*100}%"></span></div><span>${S.stats[k]||0}</span></div>`).join('')}<p class="mini">Each cleared quest adds 1 point to its stat.</p></section>
  <section class="win"><div class="wh"><span>QUESTS</span></div><ul class="ql">${S.quests.map(q=>`<li class="row" style="flex-wrap:nowrap"><span style="flex:1">${esc(qText(q))} <span class="mini">· ${AREAS[q.a][1]} · +${q.xp}</span></span><button class="btn sm red" data-act="del" data-id="${esc(q.id)}" aria-label="Remove quest">✕</button></li>`).join('')}</ul>
  <label for="nq">NEW QUEST</label><input id="nq" maxlength="60" placeholder="For example: Stretch 10 min">
  <div class="row" style="margin-top:8px;flex-wrap:nowrap"><select id="na" style="flex:1">${Object.entries(AREAS).map(([k,a])=>`<option value="${k}">${a[1]} · ${a[0]}</option>`).join('')}</select><button class="btn pri" data-act="addq">ADD</button></div></section>
+ <section class="win"><div class="wh"><span>SOUND</span></div>
+ <div class="row" style="justify-content:space-between"><span><b class="hud">SOUND EFFECTS</b><br><span class="mini">Quest, level-up and system sounds</span></span><button class="btn sm${S.sfx!==false?' pri':''}" data-act="sfx">${S.sfx!==false?'ON':'OFF'}</button></div>
+ <div class="row" style="justify-content:space-between;margin-top:12px"><span><b class="hud">BACKGROUND BEAT</b><br><span class="mini">Original dark trap loop, made in code</span></span><button class="btn sm${S.bgm?' pri':''}" data-act="bgm">${S.bgm?'ON':'OFF'}</button></div>
+ <label for="sf">MY SONGS</label><p class="mini" style="margin:0 0 8px">${MUS.list.length?`${MUS.list.length} song${MUS.list.length>1?'s':''} on this phone. They play instead of the built-in beat.`:'Load MP3 or M4A files from your Files app. They stay on this phone and play instead of the built-in beat.'}</p>
+ <input type="file" id="sf" accept="audio/*" multiple>${MUS.list.length?'<button class="btn sm red" data-act="sclear" style="margin-top:8px">REMOVE SONGS</button>':''}
+ <label for="pl">MY PLAYLIST LINK</label><input id="pl" type="url" inputmode="url" placeholder="https://open.spotify.com/playlist/…" value="${esc(S.music||'')}">
+ <div class="row" style="margin-top:8px"><button class="btn sm" data-act="plsave">SAVE</button><span class="mini" id="plmsg">Spotify or Apple Music. It keeps playing under the app's sounds.</span></div>
+ <label for="spid">SPOTIFY</label>${SP.tok?`<p class="mini" style="margin:0 0 8px">Connected. Controls are on the Quests screen.</p><button class="btn sm red" data-act="spout">DISCONNECT SPOTIFY</button>`:
+ `<input id="spid" placeholder="Spotify Client ID" value="${esc(S.spId||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row" style="margin-top:8px"><button class="btn sm pri" data-act="spgo">CONNECT SPOTIFY</button><span class="mini" id="spmsg"></span></div>
+ <details><summary>Get a Client ID (one time, about 3 min)</summary><ol><li>On your laptop, open <b>developer.spotify.com/dashboard</b> and log in with your Spotify.</li><li>Tap <b>Create app</b>. Any name and description. Redirect URI: <code>${esc(REDIR)}</code>. Tick <b>Web API</b>, accept and save.</li><li>Open the app's <b>Settings</b>, copy the <b>Client ID</b> and paste it above.</li><li>Tap <b>Connect Spotify</b> and approve. Remote control needs Spotify Premium.</li></ol></details>`}
+ <p class="mini">If you hear nothing, check that the silent switch on your iPhone is off.</p></section>
  <section class="win"><div class="wh"><span>SETTINGS</span></div><label for="pn">PLAYER NAME</label><input id="pn" maxlength="24" value="${esc(S.name)}">
  <div class="row" style="margin-top:14px;justify-content:space-between"><span><b class="hud" style="color:${S.hard?'var(--red)':'var(--ink)'}">HARD MODE</b><br><span class="mini">${S.hard?'On: 100% daily, -50 XP per failed day':'Off: 80% daily keeps your streak'}</span></span><button class="btn sm ${S.hard?'red':''}" data-act="hard">${S.hard?'TURN OFF':'TURN ON'}</button></div></section>
  <section class="win"><div class="wh"><span>CARD COLLECTION</span><em>${S.cards.length}/${CARDS.length}</em></div>${S.cards.length?S.cards.map(i=>`<p style="margin:0 0 8px"><span class="hud" style="color:var(--gold);font-size:13px">${CARDS[i][0].toUpperCase()}</span><br>${esc(CARDS[i][1])}</p>`).join(''):'<p class="mini">Reveal a daily card on the Quests screen to start your collection.</p>'}</section>
@@ -267,11 +546,54 @@ function vYou(){const mx=Math.max(10,...Object.values(S.stats));
 
 function render(){const a=$('#app');$('#tabs').hidden=!S.start;
  if(!S.start){a.innerHTML=vOnboard();return}
- a.innerHTML=({today:vToday,program:vProgram,tools:vTools,you:vYou})[view]();
+ a.innerHTML=({today:vToday,gym:vGym,quit:vQuit,program:vProgram,tools:vTools,you:vYou})[view]();
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===view))}
 
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const d=el.dataset,act=d.act;
- if(act==='tab'){view=d.v;render();scrollTo(0,0);return}
+ if(S.bgm&&!BGM.on&&act!=='bgm')bgmStart();
+ if(S.alert&&!penPlayed){penPlayed=true;SFX.penalty()}
+ if(act==='tab'){SFX.tap();view=d.v;if(view==='quit')quitMiles();render();scrollTo(0,0);return}
+ if(act==='bgm'){S.bgm=!S.bgm;save();if(S.bgm)bgmStart();else bgmStop()}
+ else if(act==='spgo'){const id=$('#spid').value.trim();if(!/^[a-f0-9]{32}$/i.test(id)){$('#spmsg').textContent='A Client ID is 32 letters and numbers. Copy it again from Spotify.';return}S.spId=id;save();spConnect();return}
+ else if(act==='spout'){spOut();notify('Spotify disconnected','')}
+ else if(act==='spplay'){spCmd(SP.now&&SP.now.playing?'/pause':'/play','PUT');return}
+ else if(act==='spnext'){spCmd('/next','POST');return}
+ else if(act==='spprev'){spCmd('/previous','POST');return}
+ else if(act==='splist'){spCmd('/play','PUT',{context_uri:spUri()});return}
+ else if(act==='qadd'){const t=$('#qt').value,nm=t==='custom'?$('#qn').value.trim():VICES[t];if(!nm){$('#qn').focus();return}const dv=$('#qd').value,st=dv&&dv<today()?pk(dv).getTime()+12*36e5:Date.now();
+  const tp=$('#qm').value==='taper',f0=+$('#qf').value,t0=+$('#qto').value;
+  if(tp&&t0-f0<3){$('#qtap').open=true;notify('Window too short','Pick at least 3 hours between earliest and latest',null);return}
+  S.quit=(S.quit||[]).concat({id:'v'+Date.now(),type:t,name:nm.replace(' / vaping',''),cost:parseFloat(($('#qc').value||'').replace(/,/g,''))||0,reasons:$('#qr').value.trim(),start:tp?Date.now():st,best:0,ms:0,checks:{},slips:[],
+   mode:tp?'taper':'quit',plan:tp?{s:today(),d0:+$('#qdays').value,from:f0,to:t0,log:{}}:null});save();
+  notify(tp?'Cut-down plan created':'Counter started',tp?(+$('#qdays').value-1)+' allowed days this week':'No '+nm+'. Day one.','unlock');quitMiles()}
+ else if(act==='qlog'){const q=S.quit[+d.i];q.plan.log=q.plan.log||{};(q.plan.log[today()]=q.plan.log[today()]||[]).push(Date.now());const ok=tNow(q)[0]==='ok';save();
+  notify(ok?'Logged':'Logged off-plan',ok?'Inside your window. Fewer is still better.':'Outside your schedule. No shame. Just get back on plan.',null)}
+ else if(act==='qcheck'){const q=S.quit[+d.i];q.checks=q.checks||{};if(q.checks[today()])return;q.checks[today()]=1;S.stats.dis=(S.stats.dis||0)+1;giveXP(20,'Clean today: '+q.name,'+20 XP · DIS +1');save()}
+ else if(act==='qurge'){urgeModal(+d.i);SFX.unlock();return}
+ else if(act==='uclose'){URGE.on=false;modal('')}
+ else if(act==='qslip'&&S.quit[+d.i].mode==='taper'){const q=S.quit[+d.i];modal(`<div class="wh"><span>${esc(q.name.toUpperCase())} PLAN</span></div><p>Restart the cut-down plan from this week, or remove it.</p><div class="row"><button class="btn" data-act="qrestart" data-i="${+d.i}">RESTART PLAN</button><button class="btn red" data-act="qdel" data-i="${+d.i}">REMOVE</button><button class="btn" data-act="close">CANCEL</button></div>`);return}
+ else if(act==='qrestart'){const q=S.quit[+d.i];q.plan.s=today();q.plan.log={};modal('');save();notify('Plan restarted','Week 1 starts today',null)}
+ else if(act==='qslip'){const q=S.quit[+d.i];modal(`<div class="wh"><span>RESET COUNTER</span></div><p>A slip is not failure. It is data. Reset your ${esc(q.name)} counter and go again? Your best streak is kept.</p><div class="row"><button class="btn red" data-act="qslip2" data-i="${+d.i}">RESET</button><button class="btn" data-act="qdel" data-i="${+d.i}">REMOVE HABIT</button><button class="btn" data-act="close">CANCEL</button></div>`);return}
+ else if(act==='qslip2'){const q=S.quit[+d.i];q.best=Math.max(q.best||0,Math.floor(cleanMs(q)/864e5));q.slips=(q.slips||[]).concat(Date.now()).slice(-50);q.start=Date.now();q.ms=0;modal('');save();notify('Counter reset','Day one again. You have done day one before.',null)}
+ else if(act==='qdel'){S.quit.splice(+d.i,1);modal('');save()}
+ else if(act==='prog'){view='program'}
+ else if(act==='mcopy'){const c=myCode();(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$('#mcmsg').textContent='Copied. Send it to your friends.'},()=>{const i=$('#mc');i.focus();i.select();$('#mcmsg').textContent='Long-press the code and tap Copy.'});save();return}
+ else if(act==='mshare'){const t='Join me on Ascend: '+location.origin+location.pathname+'\nMy leaderboard code: '+myCode();if(navigator.share)navigator.share({text:t}).catch(()=>{});else $('#mcmsg').textContent='Sharing is not supported here. Use Copy.';save();return}
+ else if(act==='fadd'){const got=readCodes($('#fc').value).filter(f=>f.i!==pid());if(!got.length){notify('No valid code found','Codes start with ASC1.',null);return}S.friends=S.friends||[];got.forEach(f=>{const j=S.friends.findIndex(x=>x.i===f.i);if(j>=0){if(f.t>=S.friends[j].t)S.friends[j]=f}else S.friends.push(f)});save();notify('Leaderboard updated',got.map(f=>f.n).join(', '),'unlock')}
+ else if(act==='fdel'){S.friends=(S.friends||[]).filter(f=>f.i!==d.id);save()}
+ else if(act==='gsplit'){gs.split=d.k;SFX.tap()}
+ else if(act==='glvl'){gs.lvl=d.k;SFX.tap()}
+ else if(act==='gstart'){if(!gs.split)return;const old=S.gym||{};S.gym={split:gs.split,lvl:gs.lvl,idx:0,w:old.w||{},hist:old.hist||[],cur:null};save();notify('Training plan generated',SPLITS[gs.split].n,'unlock')}
+ else if(act==='gset'){const cur=gCur(),j=+d.j,n=cur.done[d.k]||0;cur.done[d.k]=j<n?j:j+1;if(j>=n)SFX.note();else SFX.tap();save()}
+ else if(act==='gfin'){const cur=gCur(),day=gDay(),g=S.gym;cur.fin=true;cur.name=day[0];g.hist.unshift({d:today(),n:day[0]});g.hist=g.hist.slice(0,30);g.idx=(g.idx+1)%SPLITS[g.split].days.length;
+  S.stats.str=(S.stats.str||0)+2;const r=rec();r.m.exercise=Math.max(r.m.exercise||0,45);giveXP(60,'Workout complete',day[0]+' · +60 XP · STR +2');autoCheck();save();scrollTo(0,0)}
+ else if(act==='gday'){S.gym.idx=+d.i;SFX.tap();save()}
+ else if(act==='gchange'){modal(`<div class="wh"><span>CHANGE SPLIT</span></div><p>Pick a new split? Your saved weights are kept.</p><div class="row"><button class="btn pri" data-act="gchange2">CHANGE</button><button class="btn" data-act="close">CANCEL</button></div>`);return}
+ else if(act==='gchange2'){gs={split:S.gym.split,lvl:S.gym.lvl};S.gym=Object.assign(S.gym,{split:null});modal('');save()}
+ else if(act==='skip'){MUS.i=(MUS.i+1)%MUS.list.length;songPlay()}
+ else if(act==='sclear'){songsClear().then(()=>{notify('Songs removed','Back to the built-in beat');render()});return}
+ else if(act==='sfx'){S.sfx=S.sfx===false;save();SFX.quest()}
+ else if(act==='plsave'){const u=$('#pl').value.trim();if(u&&!/^https:\/\//.test(u)){$('#plmsg').textContent='Paste a full link starting with https://';return}S.music=u;save();notify(u?'Playlist saved':'Playlist removed',u?'Open it from the Quests screen':'')}
  if(act==='ob1'){ob.name=$('#nm').value.trim();if(!ob.name){$('#nm').focus();return}ob.step=1}
  else if(act==='area'){const i=ob.areas.indexOf(d.k);if(i>=0)ob.areas.splice(i,1);else if(ob.areas.length<4)ob.areas.push(d.k)}
  else if(act==='ob2'){if(ob.areas.length<2)return;ob.step=2}
@@ -279,7 +601,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
  else if(act==='ob3')ob.step=3;
  else if(act==='start'){Object.assign(S,blank(),{name:ob.name,areas:ob.areas.slice(),hard:ob.hard,start:today(),last:today(),quests:generate(ob.areas)});save();notify('Day 1 begins','Your daily quests have been issued')}
  else if(act==='q'){toggle(d.id,false)}
- else if(act==='card'){S.cards.push(+d.i);save();notify('Card collected',CARDS[+d.i][0])}
+ else if(act==='card'){S.cards.push(+d.i);save();notify('Card collected',CARDS[+d.i][0],'card')}
  else if(act==='ack'){S.alert=null;save()}
  else if(act==='close'){modal('');return}
  else if(act==='health'){if(!importHealth($('#hp').value)){$('#hmsg').textContent='No values found. Paste the text your Shortcut copied.';return}}
@@ -298,17 +620,29 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
  else if(act==='reset'){modal(`<div class="wh"><span>RESET PROGRESS</span></div><p>This wipes your level, XP, streaks, stats and cards and starts the program over. It cannot be undone.</p><div class="row"><button class="btn red" data-act="reset2">RESET</button><button class="btn" data-act="close">CANCEL</button></div>`);return}
  else if(act==='reset2'){S=blank();ob={step:0,name:'',areas:[],hard:false};view='today';modal('');save()}
  render()});
-document.addEventListener('change',e=>{if(e.target.id==='pn'){S.name=e.target.value.trim()||S.name;save()}});
+document.addEventListener('change',e=>{if(e.target.id.startsWith('w-')&&S.gym){S.gym.w[e.target.id.slice(2)]=e.target.value.trim().slice(0,8);save();return}if(e.target.id==='sf'&&e.target.files.length){const fs=[...e.target.files].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|aac|wav)$/i.test(f.name));const was=BGM.on;if(was)bgmStop();
+ songsAdd(fs).then(()=>{notify('Songs loaded',MUS.list.length+' on this phone','unlock');if(was||S.bgm){S.bgm=true;save();bgmStart()}render()},()=>notify('Could not save songs','Your phone may be out of storage'));return}if(e.target.id==='pn'){S.name=e.target.value.trim()||S.name;save()}});
 
 setInterval(()=>{
  if(T.run){T.left=Math.max(0,Math.ceil((T.end-Date.now())/1000));const el=$('#tt');if(el)el.textContent=fmt(T.left);
-  if(T.left<=0){T.run=false;if(T.mode==='focus'){T.mode='break';T.left=300;addMetric('focus',1);notify('Focus block complete','Take a 5-minute break')}else{T.mode='focus';T.left=1500;notify('Break over','Ready for the next block')}if(view==='tools')render()}}
+  if(T.left<=0){T.run=false;if(T.mode==='focus'){T.mode='break';T.left=300;addMetric('focus',1);notify('Focus block complete','Take a 5-minute break','done')}else{T.mode='focus';T.left=1500;notify('Break over','Ready for the next block','done')}if(view==='tools')render()}}
  if(B.run){const el=Date.now()-B.start,o=$('#orb'),b=$('#ob');const p=Math.floor(el/4000)%4;
+  if(p!==B.p){B.p=p;SFX.breath(p)}
   if(o){o.classList.toggle('big',p===0||p===1);b.textContent=['BREATHE IN','HOLD','BREATHE OUT','HOLD'][p]}
-  if(el>=B.mins*60000){B.run=false;addMetric('breath',B.mins);notify('Breathing complete',B.mins+' min logged');if(view==='tools')render()}}
+  if(el>=B.mins*60000){B.run=false;addMetric('breath',B.mins);B.p=-1;notify('Breathing complete',B.mins+' min logged','done');if(view==='tools')render()}}
+ if(view==='quit'&&S.quit)S.quit.forEach((q,i)=>{const el=document.getElementById('ct-'+i);if(el)el.textContent=fmtClean(cleanMs(q))});
+ if(URGE.on){const l=Math.max(0,Math.ceil((URGE.end-Date.now())/1000)),ut=$('#ut'),o=$('#uorb'),ub=$('#ub'),p=Math.floor((120-l)/4)%4;if(ut)ut.textContent=fmt(l);if(o){o.classList.toggle('big',p<2);ub.textContent=['BREATHE IN','HOLD','BREATHE OUT','HOLD'][p]}
+  if(l<=0){URGE.on=false;const q=S.quit[URGE.qi];modal('');const n=(S.urgeDay===today()?S.urgeN||0:0);S.urgeDay=today();S.urgeN=n+1;if(q){if(n<5){S.stats.dis=(S.stats.dis||0)+1;giveXP(15,'Urge defeated','You outlasted it · +15 XP')}else notify('Urge defeated','You outlasted it','clear');save()}}}
  if(S.start&&S.last&&S.last<today()){rollover();render()}
 },250);
 
+{const q0=new URLSearchParams(location.search),code=q0.get('code'),ver=lsG('ascend.spv');
+ if(code||q0.get('error'))history.replaceState(null,'',location.pathname);
+ if(code&&ver&&S.spId)spToken({grant_type:'authorization_code',code,redirect_uri:REDIR,client_id:S.spId,code_verifier:ver}).then(()=>{lsD('ascend.spv');notify('Spotify connected','Controls are on the Quests screen','unlock');view='today';render();spNow().catch(()=>{})},()=>notify('Spotify connection failed','Check the Client ID and Redirect URI'));
+ else if(q0.get('error'))setTimeout(()=>notify('Spotify connection cancelled',''),300)}
+if(SP.tok)spNow().catch(()=>{});
+setInterval(()=>{if(SP.tok&&view==='today'&&!document.hidden)spNow().catch(()=>{})},10000);
+songsLoad().then(l=>{MUS.list=l;MUS.i=l.length?Math.floor(Math.random()*l.length):0;if(S.start)render()});
 rollover();
 if(S.start&&/(steps|sleep|exercise|energy)=/i.test(location.search)){const q=decodeURIComponent(location.search);history.replaceState(null,'',location.pathname);setTimeout(()=>importHealth(q)&&render(),300)}
 render();
