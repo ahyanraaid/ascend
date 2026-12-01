@@ -148,18 +148,42 @@ const AREAS={str:['Strength','STR','Push-ups, squats, workouts'],end:['Endurance
 const secs=v=>v<60?v+' s':Math.floor(v/60)+' min'+(v%60?' '+v%60+' s':'');
 const POOL=[
 {b:'pushups',a:'str',xp:30,r:[5,60,5],f:v=>v+' push-ups'},
-{b:'workout',a:'str',xp:40,m:'exercise',r:[5,40,5],f:v=>v+' min workout'},
+{b:'squats',a:'str',xp:30,r:[10,80,5],f:v=>v+' bodyweight squats'},
+{b:'workout',a:'str',xp:40,m:'exercise',r:[10,45,5],f:v=>v+' min workout'},
+{b:'plankq',a:'str',xp:25,r:[20,120,10],f:v=>'Hold a plank for '+secs(v)},
+{b:'hang',a:'str',xp:25,r:[10,60,5],f:v=>'Dead hang from a bar for '+secs(v)},
+{b:'lungesq',a:'str',xp:25,r:[10,40,2],f:v=>v+' lunges (total)'},
 {b:'steps',a:'end',xp:30,m:'steps',r:[2000,10000,500],f:v=>'Walk '+num(v)+' steps'},
 {b:'energy',a:'end',xp:30,m:'energy',r:[150,600,25],f:v=>'Burn '+v+' active kcal'},
+{b:'stairs',a:'end',xp:20,r:[2,12,1],f:v=>'Take the stairs: '+v+' floors'},
+{b:'jog',a:'end',xp:35,r:[5,30,5],f:v=>'Jog or brisk walk for '+v+' min'},
+{b:'skip',a:'end',xp:30,r:[50,400,25],f:v=>v+' skipping-rope jumps or jumping jacks'},
+{b:'cycle',a:'end',xp:30,r:[10,40,5],f:v=>'Cycle or swim for '+v+' min'},
 {b:'read',a:'int',xp:25,r:[2,30,1],f:v=>'Read '+v+' pages'},
 {b:'learn',a:'int',xp:25,r:[5,30,5],f:v=>'Learn a skill for '+v+' min'},
+{b:'words',a:'int',xp:20,r:[3,10,1],f:v=>'Learn '+v+' new words or facts'},
+{b:'pod',a:'int',xp:20,r:[10,30,5],f:v=>v+' min of an educational video or podcast'},
+{b:'ideas',a:'int',xp:20,r:[1,5,1],f:v=>'Write down '+v+' idea'+(v>1?'s':'')+' or lessons'},
+{b:'teach',a:'int',xp:25,r:[1,1,1],f:()=>'Explain something you learned to someone'},
 {b:'nophone',a:'foc',xp:20,r:[5,60,5],f:v=>'No phone for the first '+v+' min awake'},
 {b:'deep',a:'foc',xp:35,m:'focus',r:[1,3,1],f:v=>v===1?'One 25-min focus block':v+' focus blocks of 25 min'},
+{b:'meditate',a:'foc',xp:25,r:[2,15,1],f:v=>'Meditate for '+v+' min'},
+{b:'screen',a:'foc',xp:30,r:[5,2,.5],f:v=>'Keep screen time under '+v+' h'},
+{b:'meal',a:'foc',xp:15,r:[1,1,1],f:()=>'Eat one meal with no phone'},
+{b:'plan',a:'foc',xp:15,r:[3,3,1],f:v=>'Write tomorrow’s top '+v+' tasks'},
 {b:'water',a:'vit',xp:20,m:'water',r:[4,10,1],f:v=>'Drink '+v+' glasses of water'},
 {b:'sleep',a:'vit',xp:30,m:'sleep',r:[6.5,8,.5],f:v=>'Sleep '+v+' hours'},
 {b:'breathe',a:'vit',xp:20,m:'breath',r:[1,10,1],f:v=>v+' min breathing'},
+{b:'stretch',a:'vit',xp:20,r:[3,15,1],f:v=>'Stretch for '+v+' min'},
+{b:'nobed',a:'vit',xp:25,r:[10,60,5],f:v=>'No screens '+v+' min before bed'},
+{b:'veg',a:'vit',xp:20,r:[2,5,1],f:v=>'Eat '+v+' servings of fruit or veg'},
+{b:'bed',a:'dis',xp:15,r:[1,1,1],f:()=>'Make your bed'},
 {b:'journal',a:'dis',xp:20,r:[1,10,1],f:v=>v===1?'Write 1 line in a journal':'Journal for '+v+' min'},
-{b:'cold',a:'dis',xp:25,r:[10,120,10],f:v=>secs(v)+' cold shower'}];
+{b:'cold',a:'dis',xp:25,r:[10,120,10],f:v=>secs(v)+' cold shower'},
+{b:'tidy',a:'dis',xp:20,r:[5,15,5],f:v=>'Tidy your space for '+v+' min'},
+{b:'nosugar',a:'dis',xp:30,r:[1,1,1],f:()=>'No sugar or sweets today'},
+{b:'wake',a:'dis',xp:25,r:[1,1,1],f:()=>'Wake up at your set time, no snooze'}];
+const QMAX=8;
 const MU={steps:'steps',energy:'kcal',exercise:'min',sleep:'h',water:'glasses',focus:'blocks',breath:'min'};
 const CARDS=[['Discipline','Do it tired. Do it bored. Do it anyway.'],['Discipline','Motivation starts the run. Discipline finishes it.'],['Discipline','The plan only works on the days you work the plan.'],['Discipline','Small and daily beats big and someday.'],
 ['Focus','One task. Full attention. Then the next.'],['Focus','Your phone can wait. Your goals can not.'],['Focus','Depth is rare. That is why it pays.'],['Focus','Guard the first hour like it is gold.'],
@@ -226,19 +250,23 @@ const LS='ascend.v1';
 const blank=()=>({v:1,name:'',areas:[],hard:false,start:null,quests:[],days:{},xp:0,streak:0,best:0,last:null,stats:{str:0,end:0,int:0,foc:0,vit:0,dis:0},cards:[],alert:null,up:0});
 const load=()=>{try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.v)return Object.assign(blank(),r)}catch(e){}return blank()};
 let S=load(),view='today',ob={step:0,name:'',areas:[],hard:false};
+if(S.start&&!S.qv){S.quests=generate(S.areas).concat(S.quests.filter(q=>!POOL.some(p=>p.b===q.id)));S.qv=2;save()}
 const save=()=>{S.up=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 
 const today=()=>dkey();
 const dayN=()=>S.start?diff(S.start,today())+1:1;
 const phase=()=>{const n=dayN();return n<=22?0:n<=44?1:2};
-const def=q=>POOL.find(p=>p.b===q.id);
+const def=q=>{const id=String(q.id).replace(/^bonus:/,'');return POOL.find(p=>p.b===id)};
 const nOf=k=>diff(S.start,k)+1;
-const goalAt=(q,n)=>{const p=def(q);if(!p)return null;const[a,b,s]=p.r,t=Math.min(1,Math.max(0,(n-1)/65));return +Math.max(a,Math.round((a+(b-a)*t**1.3)/s)*s).toFixed(2)};
+const goalAt=(q,n)=>{const p=def(q);if(!p)return null;const[a,b,s]=p.r,t=Math.min(1,Math.max(0,(n-1)/65));return +Math.min(Math.max(a,b),Math.max(Math.min(a,b),Math.round((a+(b-a)*t**1.3)/s)*s)).toFixed(2)};
 const qGoal=q=>goalAt(q,dayN());
 const qText=q=>{const p=def(q);return p?p.f(qGoal(q)):q.text};
 const qM=q=>{const p=def(q);return p?p.m:null};
-const unlocked=n=>2+Math.floor((n-1)/7);
+const unlocked=n=>Math.min(QMAX,4+Math.floor((n-1)/7));
 const active=(n=dayN())=>{const pq=S.quests.filter(def);return pq.slice(0,unlocked(n)).concat(S.quests.filter(q=>!def(q)))};
+/* optional bonus quest: changes daily, drawn from your paths, never affects the streak */
+const bonusQ=(n=dayN())=>{const used=S.quests.map(q=>q.id),c=POOL.filter(p=>S.areas.includes(p.a)&&!used.includes(p.b));if(!c.length)return null;const p=c[(n*7+3)%c.length];return{id:'bonus:'+p.b,a:p.a,xp:p.xp+15,bonus:1}};
+const findQ=id=>S.quests.find(x=>x.id===id)||(String(id).startsWith('bonus:')&&bonusQ()&&bonusQ().id===id?bonusQ():null);
 const rec=(k=today())=>{const r=S.days[k]||(S.days[k]={done:[]});r.m=r.m||{};return r};
 const levelOf=xp=>{let l=1,need=100;while(xp>=need){xp-=need;l++;need=100+(l-1)*40}return{lvl:l,cur:xp,need}};
 const rankOf=l=>RANKS.find(r=>l>=r[0]);
@@ -303,7 +331,8 @@ function bgmStop(){if(!BGM.on)return;BGM.on=false;if(BGM.song){BGM.song=false;if
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(BGM.on){bgmStop();BGM.want=true}}else if(BGM.want&&S.bgm){BGM.want=false;bgmStart()}});
 
 /* Spotify remote (Web API, PKCE; tokens stay on this phone) */
-const SP={tok:null,now:null},REDIR=location.origin+location.pathname;
+const APP=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://ahyanraaid.github.io/ascend/';
+const SP={tok:null,now:null},REDIR=APP;
 const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},lsD=k=>{try{localStorage.removeItem(k)}catch(e){}};
 try{SP.tok=JSON.parse(lsG('ascend.sp'))}catch(e){}
 const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -328,17 +357,17 @@ function spCmd(path,method,body){spApi(path,method,body).then(r=>{if(r&&r.noDevi
 function notify(t,s,snd='note'){if(snd)SFX[snd]();const n=document.createElement('div');n.className='note';n.innerHTML=`<div class="hud">[ SYSTEM ]</div><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}`;const ns=$('#notes');ns.appendChild(n);while(ns.children.length>3)ns.firstChild.remove();setTimeout(()=>n.remove(),3200)}
 function modal(h){const m=$('#modal');m.innerHTML=h?`<div class="win">${h}</div>`:'';m.classList.toggle('show',!!h)}
 
-function toggle(id,auto){const r=rec(),q=S.quests.find(x=>x.id===id);if(!q)return;const i=r.done.indexOf(id),l0=levelOf(S.xp).lvl;
+function toggle(id,auto){const r=rec(),q=findQ(id);if(!q)return;const i=r.done.indexOf(id),l0=levelOf(S.xp).lvl;
  if(i<0){r.done.push(id);S.xp+=q.xp;S.stats[q.a]=(S.stats[q.a]||0)+1;notify((auto?'Verified: ':'Quest complete: ')+qText(q),`+${q.xp} XP · ${AREAS[q.a][1]} +1`,'quest')}
  else{if(auto)return;SFX.tap();r.done.splice(i,1);S.xp=Math.max(0,S.xp-q.xp);S.stats[q.a]=Math.max(0,(S.stats[q.a]||0)-1)}
  const l1=levelOf(S.xp).lvl;
  if(l1>l0){const rk=rankOf(l1);setTimeout(()=>{SFX.level();modal(`<div class="lvup"><div class="hud" style="color:var(--line)">[ SYSTEM ]</div><div class="big">LEVEL UP</div><p class="hud" style="font-size:22px;margin:10px 0 2px">LEVEL ${l1} · RANK ${rk[1]}</p><p class="mini">${esc(rk[2])}</p><button class="btn pri" data-act="close">CONTINUE</button></div>`)},500)}
  if(i<0&&doneOf(r,dayN())===active().length)setTimeout(()=>{notify('All daily quests cleared','Streak secured for today',null);SFX.clear()},900);
  save()}
-function autoCheck(){const r=rec();let ch=false;active().forEach(q=>{const m=qM(q);if(m&&!r.done.includes(q.id)&&(r.m[m]||0)>=qGoal(q)){toggle(q.id,true);ch=true}});return ch}
+function autoCheck(){const r=rec();let ch=false;active().concat(bonusQ()||[]).forEach(q=>{const m=qM(q);if(m&&!r.done.includes(q.id)&&(r.m[m]||0)>=qGoal(q)){toggle(q.id,true);ch=true}});return ch}
 function addMetric(k,v,set){const r=rec();r.m[k]=set?v:(r.m[k]||0)+v;autoCheck();save()}
 
-function generate(areas){const per=areas.length>3?1:2,out=[];for(let i=0;i<per;i++)areas.forEach(a=>{const p=POOL.filter(x=>x.a===a)[i];if(p)out.push({id:p.b,a:p.a,xp:p.xp})});return out}
+function generate(areas){const ls=areas.map(a=>POOL.filter(x=>x.a===a)),out=[];for(let i=0;i<6&&out.length<QMAX;i++)ls.forEach(l=>{if(l[i]&&out.length<QMAX)out.push({id:l[i].b,a:l[i].a,xp:l[i].xp})});return out}
 
 function toNum(k,s){s=s.replace(/[.,:]+$/,'');
  if(k==='sleep'&&/^\d+:\d{2}/.test(s)){const p=s.split(':').map(Number);return p[0]+(p[1]||0)/60+(p[2]||0)/3600}
@@ -367,8 +396,8 @@ function vOnboard(){const s=ob.step;
  const qs=generate(ob.areas);
  return `<h1>YOUR 66-DAY PROGRAM</h1><section class="win"><div class="wh"><span>PROGRAM GENERATED</span></div>
  <p class="sub">Quests get harder at each phase: ${PHASES.map((p,i)=>`<b style="color:var(--ink)">${p}</b> (days ${i*22+1}–${i*22+22})`).join(', ')}.</p>
- <p class="sub">Day 1 starts easy with 2 quests. A new quest unlocks every week, and every target rises a little each day.</p>
- <ul class="ql">${qs.map((q,i)=>{const p=def(q),u=i<2?1:1+7*(i-1);return `<li class="q" style="cursor:default"><span class="box"></span><span class="qt">${esc(p.f(goalAt(q,u)))}<small>${AREAS[q.a][1]} · ${u===1?'from day 1':'unlocks day '+u} · day 66: ${esc(p.f(goalAt(q,66)))}</small></span><span class="qx">+${q.xp}</span></li>`}).join('')}</ul>
+ <p class="sub">Day 1 starts with 4 easy quests. A new one unlocks every week up to ${QMAX}, every target rises a little each day, and a bonus quest changes daily.</p>
+ <ul class="ql">${qs.map((q,i)=>{const p=def(q),u=i<4?1:1+7*(i-3);return `<li class="q" style="cursor:default"><span class="box"></span><span class="qt">${esc(p.f(goalAt(q,u)))}<small>${AREAS[q.a][1]} · ${u===1?'from day 1':'unlocks day '+u} · day 66: ${esc(p.f(goalAt(q,66)))}</small></span><span class="qx">+${q.xp}</span></li>`}).join('')}</ul>
  <button class="btn pri full" data-act="start" style="margin-top:14px">BEGIN DAY 1</button></section>`}
 
 function vToday(){const L=levelOf(S.xp),rk=rankOf(L.lvl),r=rec(),n=dayN(),qs=active(),dn=qs.filter(q=>r.done.includes(q.id)).length,locked=S.quests.filter(def).length-S.quests.filter(def).slice(0,unlocked(n)).length;
@@ -386,7 +415,9 @@ function vToday(){const L=levelOf(S.xp),rk=rankOf(L.lvl),r=rec(),n=dayN(),qs=act
  <p class="sub">Phase: ${PHASES[phase()]} · clear ${S.hard?'all':'80%'} to keep your streak</p>
  <ul class="ql">${qs.map(q=>{const on=r.done.includes(q.id),g=qGoal(q),m=qM(q),v=r.m[m]||0;
   return `<li><button class="q ${on?'on':''}" data-act="q" data-id="${esc(q.id)}"><span class="box"></span><span class="qt">${esc(qText(q))}<small>${AREAS[q.a][1]}${m?` · ${fv(m,Math.min(v,g))}/${fv(m,g)} ${MU[m]}${['steps','energy','exercise','sleep'].includes(m)?' · Health':' · auto'}`:''}</small></span><span class="qx">+${q.xp}</span></button></li>`}).join('')||'<p class="mini">No quests yet. Add some under Status.</p>'}</ul>
- ${locked>0?`<p class="mini" style="margin:10px 0 0">${locked} more quest${locked>1?'s':''} locked · next unlocks on day ${1+7*(unlocked(n)-1)}</p>`:''}
+ ${locked>0?`<p class="mini" style="margin:10px 0 0">${locked} more quest${locked>1?'s':''} locked · next unlocks on day ${1+7*(unlocked(n)-3)}</p>`:''}
+ ${(()=>{const b=bonusQ();if(!b)return'';const on=r.done.includes(b.id),m=qM(b),g=qGoal(b),v=r.m[m]||0;return `<p class="hud" style="color:var(--gold);font-size:13px;margin:14px 0 6px">[ BONUS QUEST · OPTIONAL · CHANGES DAILY ]</p>
+  <button class="q ${on?'on':''}" data-act="q" data-id="${esc(b.id)}" style="border-color:rgba(255,207,90,.45)"><span class="box" style="border-color:var(--gold)"></span><span class="qt">${esc(qText(b))}<small>${AREAS[b.a][1]}${m?` · ${fv(m,Math.min(v,g))}/${fv(m,g)} ${MU[m]}`:''}</small></span><span class="qx">+${b.xp}</span></button>`})()}
  ${S.hard&&dn<qs.length?`<p class="warn">Warning: unfinished quests at midnight trigger a penalty.</p>`:''}</section>
  <section class="win"><div class="wh"><span>DAILY CARD</span></div>${got?`<div class="card open"><div class="cat">${c[0].toUpperCase()}</div><p>${esc(c[1])}</p></div>`:`<button class="card" data-act="card" data-i="${ci}"><div class="cat">A CARD HAS ARRIVED</div><p style="color:var(--mute)">Tap to reveal</p></button>`}</section>`}
 
@@ -454,7 +485,7 @@ function vBoard(){const me={i:pid(),n:S.name||'Player',l:levelOf(S.xp).lvl,x:S.x
  <label for="mc">MY CODE</label><input id="mc" readonly value="${myCode()}" onfocus="this.select()">
  <div class="row" style="margin-top:8px"><button class="btn sm pri" data-act="mcopy">COPY</button><button class="btn sm" data-act="mshare">SHARE</button><span class="mini" id="mcmsg"></span></div>
  <label for="fc">ADD A FRIEND'S CODE</label><textarea id="fc" rows="2" placeholder="Paste one or more codes"></textarea><button class="btn sm" data-act="fadd" style="margin-top:8px">ADD TO BOARD</button>
- <p class="mini">Friends open <b style="overflow-wrap:anywhere">${esc(location.origin+location.pathname)}</b>, then you swap codes on WhatsApp. Paste a newer code anytime to update their score.</p></section>`}
+ <p class="mini">Friends open <b style="overflow-wrap:anywhere">${esc(APP)}</b>, then you swap codes on WhatsApp. Paste a newer code anytime to update their score.</p></section>`}
 
 function urgeModal(i){const q=S.quit[i];URGE.on=true;URGE.qi=i;URGE.end=Date.now()+120000;
  modal(`<div class="wh"><span>RIDE THE WAVE</span></div><p class="mini" style="margin-top:0">Urges peak and pass, usually within minutes. Breathe with the circle until the timer ends.</p>
@@ -578,7 +609,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
  else if(act==='qdel'){S.quit.splice(+d.i,1);modal('');save()}
  else if(act==='prog'){view='program'}
  else if(act==='mcopy'){const c=myCode();(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$('#mcmsg').textContent='Copied. Send it to your friends.'},()=>{const i=$('#mc');i.focus();i.select();$('#mcmsg').textContent='Long-press the code and tap Copy.'});save();return}
- else if(act==='mshare'){const t='Join me on Ascend: '+location.origin+location.pathname+'\nMy leaderboard code: '+myCode();if(navigator.share)navigator.share({text:t}).catch(()=>{});else $('#mcmsg').textContent='Sharing is not supported here. Use Copy.';save();return}
+ else if(act==='mshare'){const t='Join me on Ascend: '+APP+'\nMy leaderboard code: '+myCode();if(navigator.share)navigator.share({text:t}).catch(()=>{});else $('#mcmsg').textContent='Sharing is not supported here. Use Copy.';save();return}
  else if(act==='fadd'){const got=readCodes($('#fc').value).filter(f=>f.i!==pid());if(!got.length){notify('No valid code found','Codes start with ASC1.',null);return}S.friends=S.friends||[];got.forEach(f=>{const j=S.friends.findIndex(x=>x.i===f.i);if(j>=0){if(f.t>=S.friends[j].t)S.friends[j]=f}else S.friends.push(f)});save();notify('Leaderboard updated',got.map(f=>f.n).join(', '),'unlock')}
  else if(act==='fdel'){S.friends=(S.friends||[]).filter(f=>f.i!==d.id);save()}
  else if(act==='gsplit'){gs.split=d.k;SFX.tap()}
@@ -599,7 +630,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
  else if(act==='ob2'){if(ob.areas.length<2)return;ob.step=2}
  else if(act==='mode')ob.hard=d.h==='1';
  else if(act==='ob3')ob.step=3;
- else if(act==='start'){Object.assign(S,blank(),{name:ob.name,areas:ob.areas.slice(),hard:ob.hard,start:today(),last:today(),quests:generate(ob.areas)});save();notify('Day 1 begins','Your daily quests have been issued')}
+ else if(act==='start'){Object.assign(S,blank(),{qv:2,name:ob.name,areas:ob.areas.slice(),hard:ob.hard,start:today(),last:today(),quests:generate(ob.areas)});save();notify('Day 1 begins','Your daily quests have been issued')}
  else if(act==='q'){toggle(d.id,false)}
  else if(act==='card'){S.cards.push(+d.i);save();notify('Card collected',CARDS[+d.i][0],'card')}
  else if(act==='ack'){S.alert=null;save()}
